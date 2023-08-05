@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <!--        <script>
+        function myFunction() {
+            var number = "123";
+            document.getElementById("myText").innerHTML = number;
+        }
+    </script>
+    -->
+    <script>
+
+
+        function setAge() {
+            const json = '{"result":true, "count":42}';
+            const obj = JSON.parse(json);
+            var number = "14";
+            const dob = new Date("3/25/1977");
+            const today = new Date();
+            var dif = (today - dob);
+            var years = Math.floor(dif / 31536000000);
+            document.getElementById("Age").innerHTML = years;
+            document.getElementById("dob").innerHTML = dob;
+            document.getElementById("today").innerHTML = obj.count;
+
+        }
+
+
+
+
+    </script>
+
+</head>
+
+<body onload="setAge()">
+
+    <h1>"The value for number is: " <span id="Age"></span></h1>
+    I was born on:
+    <span id="dob"></span><br>
+    Today is <span id="today"></span><br>
+    The difference is: <span id="dif"></span>
+</body>
+
+</html>

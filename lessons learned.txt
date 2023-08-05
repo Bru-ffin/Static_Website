@@ -1,0 +1,29 @@
+lessons learned:
+== is a comparison, not an assignment of value
+or vs and
+in a while loop, or will let the loop run while either condition is true
+and will only let the loop run a while both conditions are true
+off by one errors
+the value should've been updated before doing the comparisons
+loops have their own scope seperate from global variables so dont use let when
+assigning values to global variables inside loops
+
+
+function inWord(word, letter) {
+    for (i = 0; i < word.length; i++) {
+        if (word[i] === letter) {
+            return true
+        }
+        else {
+            continue
+        }
+    }
+    return false
+
+}
+
+can be simplified to
+function inWord(word, letter){
+	return word.includes(letter);
+}
+for the randomized value of a variable to be random each time the loop runs, put variable inside the loop

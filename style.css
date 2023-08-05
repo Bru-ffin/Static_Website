@@ -1,0 +1,121 @@
+body {
+    background-color: white;
+    color: black;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin: 0 auto;
+    padding: 25px;
+    font-size: 25px;
+    transition: 1s background-color;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.button-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+img {
+    text-align: center;
+    border: 5px solid black;
+    border-radius: 20px;
+    width: 120px;
+    height: 60px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.go-button-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#toggleDarkness {
+    background-color: #f2f2f2;
+    color: black;
+    font-size: 16px;
+    font-weight: bold;
+    border: 2px solid black;
+    border-radius: 10px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 999;
+}
+
+button#startGame {
+    background-color: #4CAF50;
+    color: white;
+    margin-left: -10px;
+    border: 0;
+    padding: 10px 20px;
+    font-size: 25px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.dark-mode {
+    background-color: black;
+    color: white;
+}
+
+ul {
+    text-indent: 15px;
+}
+
+img {
+    width: 192px;
+    height: 256px;
+}
+
+figcaption {
+    font-size: 12.5px;
+}
+
+input[type="button"] {
+    text-align: center;
+    display: inline-block;
+    border-width: 5px;
+    border-radius: 20px;
+    width: 100px;
+    height: 50px;
+    font-weight: bold;
+}
+
+input[type="button"].selected {
+    background-color: red;
+}
+
+input[type="text"] {
+    text-align: center;
+    display: inline-block;
+}
+
+p#output {
+    font-size: 24px;
+}

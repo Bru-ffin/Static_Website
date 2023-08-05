@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Hangman Game</title>
+    <style>
+        #word {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        #guesses {
+            font-size: 16px;
+        }
+
+        #message {
+            font-size: 20px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Hangman Game</h1>
+    <div id="word"></div>
+    <div id="guesses"></div>
+    <div id="message"></div>
+
+    <script>
+        var words = ["hangman", "javascript", "programming", "openai", "computer"];
+        var chosenWord = words[Math.floor(Math.random() * words.length)];
+        var guessedWord = [];
+        var guesses = [];
+        var maxAttempts = 6;
+        var remainingAttempts = maxAttempts;
+
+        // Initialize the guessed word with underscores
+        for (var i = 0; i < chosenWord.length; i++) {
+            guessedWord.push("_");
+        }
+
+        function displayWord() {
+            document.getElementById("word").textContent = guessedWord.join(" ");
+        }
+
+        function displayGuesses() {
+            document.getElementById("guesses").textContent = "Guesses: " + guesses.join(", ");
+        }
+
+        function displayMessage(message) {
+            document.getElementById("message").textContent = message;
+        }
+
+        function updateGuessedWord(letter) {
+            for (var i = 0; i < chosenWord.length; i++) {
+                if (chosenWord[i] === letter) {
+                    guessedWord[i] = letter;
+                }
+            }
+        }
+
+        function checkWin() {
+            if (guessedWord.indexOf("_") === -1) {
+                displayMessage("Congratulations! You won!");
+                document.removeEventListener("keydown", handleGuess);
+            }
+        }
+
+        function checkLoss() {
+            if (remainingAttempts === 0) {
+                displayMessage("Game over! The word was '" + chosenWord + "'.");
+                document.removeEventListener("keydown", handleGuess);
+            }
+        }
+
+        function handleGuess(event) {
+            var letter = String.fromCharCode(event.keyCode).toLowerCase();
+
+            if (event.keyCode >= 65 && event.keyCode <= 90) {
+                if (guesses.indexOf(letter) === -1) {
+                    guesses.push(letter);
+
+                    if (chosenWord.indexOf(letter) !== -1) {
+                        updateGuessedWord(letter);
+                        displayWord();
+                        checkWin();
+                    } else {
+                        remainingAttempts--;
+                        displayGuesses();
+                        checkLoss();
+                    }
+                } else {
+                    displayMessage("You already guessed that letter!");
+                }
+            }
+        }
+
+        displayWord();
+        displayGuesses();
+
+        document.addEventListener("keydown", handleGuess);
+    </script>
+</body>
+
+</html>
