@@ -1,5 +1,8 @@
 {
   "dependencies": {
+    "chnpm": "^1.1.4",
+    "chrome-cookie-finder": "^1.0.7",
+    "install": "^0.13.0",
     "prompt-sync": "^4.2.0"
   }
 }

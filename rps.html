@@ -2,34 +2,34 @@
 <html lang="en">
 
 <head>
-    <meta http-equiv="content-type" content="text/html" charset="UTF-8">
+    <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="Samir's Website" content="A game of Rock, Paper, Scissors against Samir">
     <title>Rock, Paper, Scissors Game</title>
     <link rel="stylesheet" type="text/css" href="style.css">
-    <script type="text/javascript" src="rpstest2.js"></script>
+    <script type="text/javascript" src="samirWebsiteFunctions.js"></script>
 </head>
 
-<body>
-    <button id="toggleDarkness" onclick="darkMode()">Dark Mode</button>
+<body class="rps">
     <div class="container">
         <h1>Rock, Paper, Scissors vs Samir</h1>
         <div class="button-row" id="buttons">
-            <button id="rock" onclick="rps('rock')">
+            <button id="rock" class="rpsBtn">
                 <img src="rock3.png" alt="Rock">
             </button>
-            <button id="paper" onclick="rps('paper')"><img src="paper.png" alt="Paper"></button>
-            <button id="scissors">
-                <img src="scissors.png" alt="Scissors" onclick="rps('scissors')">
+            <button id="paper" class="rpsBtn"><img src="paper.png" alt="Paper"></button>
+            <button id="scissors" class="rpsBtn">
+                <img src="scissors.png" alt="Scissors">
             </button>
         </div>
         <p><span id="output"></span></p>
     </div>
     <div class="scoreboard">
+        <label>Scoreboard</label>
         <p>Wins: <span id="totalWins">0</span><br>
             Losses: <span id="totalLosses">0</span><br>
             Draws: <span id="totalDraws">0</span><br>
-            W/L Ratio: <span id="wdlr">1</span>
+            W/L Ratio: <span id="wlr">N/A</span>
         </p>
     </div>
 </body>

@@ -22,88 +22,144 @@ function oreoAge() {
     document.getElementById("Dog-age").innerHTML = dogyears;
 }
 //ROCK, PAPER, SCISSORS CODE (HANDLE WITH CAUTION!)
-//global variables
-let gameStart = null;
-document.addEventListener("DOMContentLoaded", function () {
-    gameStart = document.getElementById("startGame");
-    let userChoice = ""
-    let computerChose = ""
-    let sendOutput = document.getElementById("output")
-    //functions for a game of rock, paper, scissors
-    function handleOptionClick(option) {
-        alert("You chose rock!")
-        selectOption(option);
-        if (option === "rock") {
-            rockChosen();
-        }
-        else if (option === "paper") {
-            paperChosen();
-        }
-        else if (option === "scissors") {
-            scissorsChosen();
-        }
-    }
-    function rockChosen() {
-        userChoice = "rock"
-    }
-    function paperChosen() {
-        userChoice = "paper"
-    }
-    function scissorsChosen() {
-        userChoice = "scissors"
-    }
-    function computerChoice() {
-        let gameChoices = ["rock", "paper", "scissors"]
-        computerChose = gameChoices[Math.floor(Math.random() * gameChoices.length)]
-        sendOutput.innerHTML += "The Computer chose: ", computerChose
-    }
-    //compares the choices made by the user and computer
-    function handsCheck() {
-        let result = ""
-        if (computerChose === userChoice) {
-            result = "draw"
-        } else if (
-            (computerChose === "paper" && userChoice === "rock") ||
-            (computerChose === "rock" && userChoice === "scissors") ||
-            (computerChose === "scissors" && userChoice === "paper")
-        ) {
-            result = "loss";
-        } else {
-            result = "win";
-        }
-        sendOutput.innerHTML += "The result was a:", result, "The computer picked: ", computerChose, " You picked:", userChoice;
-    }
-    gameStart.addEventListener("click", function () {
-        computerChoice();
-        handsCheck();
+document.addEventListener('DOMContentLoaded', function () {
+    const rockButton = document.getElementById('rock');
+    const paperButton = document.getElementById('paper');
+    const scissorsButton = document.getElementById('scissors');
+
+    rockButton.addEventListener('click', function () {
+        rps('rock');
     });
-    //the user decides whether or not to continue playings
-    function continueGame(userInput) {
-        if (userInput === "y") {
-            return true;
-        } else if (userInput === "n") {
-            return false;
-        }
-        return null;
-    }
-    // const rockButton = document.querySelector('img[data-value="Rock"]');
-    // const paperButton = document.querySelector('img[data-value="Paper"]');
-    // const scissorsButton = document.querySelector('img[data-value="Scissors"]');
-    // const goButton = document.getElementById("startGame");
-    // rockButton.addEventListener("click", () => handleOptionClick("Rock"));
-    // paperButton.addEventListener("click", () => handleOptionClick("Paper"));
-    // scissorsButton.addEventListener("click", () => handleOptionClick("Scissors"));
-    // gameStart.addEventListener("click", () => {
-    //     computerChoice();
-    //     handsCheck();
-    // });
-    function selectOption(option) {
-        const allbuttons = document.querySelectorAll(`input[type="button"]`)
-        allbuttons.forEach((button) => button.classList.remove('selected'))
-        const clickedButton = document.querySelector(`input[type="button"][value="${option}"]`)
-        clickedButton.classList.add('selected')
-    };
+
+    paperButton.addEventListener('click', function () {
+        rps('paper');
+    });
+
+    scissorsButton.addEventListener('click', function () {
+        rps('scissors');
+    });
+    intializeStats();
 });
+function rps(userChoice) {
+    let pastTense = {
+        win: "won",
+        loss: "lost",
+        draw: "drew"
+    };
+    let gameResult = ""
+    let gameChoices = ["rock", "paper", "scissors"]
+    computerChose = gameChoices[Math.floor(Math.random() * gameChoices.length)]
+    sendOutput = document.getElementById("output")
+    const comMessage = `The Computer chose ${computerChose}`
+    const userMessage = `You chose ${userChoice}`
+    sendOutput.innerHTML = comMessage
+    sendOutput.innerHTML += `<br>${userMessage}`
+    let result = ""
+    if (computerChose === userChoice) {
+        result = "draw"
+    }
+    else if (
+        (computerChose === "paper" && userChoice === "rock") ||
+        (computerChose === "rock" && userChoice === "scissors") ||
+        (computerChose === "scissors" && userChoice === "paper")
+    ) {
+        result = "loss";
+    }
+    else {
+        result = "win";
+    };
+    rpsStats(result)
+    gameResult = pastTense[result]
+    sendOutput.innerHTML += `<br>You ${gameResult}`;
+};
+function rpsStats(result) {
+    let totalWins = document.getElementById("totalWins").innerHTML
+    let totalLosses = document.getElementById("totalLosses").innerHTML
+    let totalDraws = document.getElementById("totalDraws").innerHTML
+    let wlRatio = document.getElementById("wlr").innerHTML
+    if (result === "win") {
+        totalWins++
+    }
+    if (result === "loss") {
+        totalLosses++
+    }
+    else {
+        totalDraws++
+    };
+    document.getElementById("totalWins").innerHTML = totalWins
+    document.getElementById("totalLosses").innerHTML = totalLosses
+    document.getElementById("totalDraws").innerHTML = totalDraws
+    if (totalLosses == 0) {
+        document.getElementById("wlr").innerHTML = "N/A"
+    }
+    else {
+        wlRatio = (totalWins / totalLosses)
+        let wlr = Math.round((wlRatio + Number.EPSILON) * 100) / 100
+        document.getElementById("wlr").innerHTML = wlr
+        //onsole.log(`UPDATING WLR HTML span to ${wlr}`)
+    }
+    if (navigator.cookieEnabled) {
+        setCookie("wins", totalWins, 1);
+        setCookie("losses", totalLosses, 1);
+        setCookie("draws", totalDraws, 1);
+        wlr = Math.round((wlRatio + Number.EPSILON) * 100) / 100
+        setCookie("wlr", wlr, 1);
+    }
+    else {
+        console.log("YOU DO NOT HAVE COOKIES ENABLED! SCORES WON'T BE SAVED!")
+    };
+    //console.log(`Setting WLR to ${wlr}...`)
+};
+//THE ISSUE IS IN SET OR GET COOKIE! (only affects wlr)
+function setCookie(name, value, daysToLive) {
+    const date = new Date();
+    date.setTime(date.getTime() + (daysToLive * 24 * 60 * 1000))
+    let expires = "expires=" + date.toUTCString();
+    document.cookie = `${name}=${value}; ${expires}`
+    //console.log(`Setting cookie ${name} to ${value}`)
+};
+function deleteCookie(name) {
+    setCookie(name, null, null);
+};
+function getCookie(name) {
+    const cDecoded = decodeURIComponent(document.cookie)
+    const cArray = cDecoded.split("; ");
+    for (let i = 0; i < cArray.length; i++) {
+        const cookie = cArray[i]
+        const [cookieName, cookieValue] = cookie.split("=")
+        if (cookieName == name) {
+            //console.log(cookieValue)
+            return Number(cookieValue)
+        }
+    };
+    return null;
+};
+function intializeStats() {
+    wins = getCookie("wins")
+    document.getElementById("totalWins").innerHTML = wins
+    losses = getCookie("losses")
+    document.getElementById("totalLosses").innerHTML = losses
+    draws = getCookie("draws")
+    document.getElementById("totalDraws").innerHTML = draws
+    wlr = getCookie("wlr")
+    if (wlr !== null) {
+        wlr = Math.round((wlr + Number.EPSILON) * 100) / 100;
+    }
+    else {
+        wlr = "N/A"
+    }
+    document.getElementById("wlr").innerHTML = wlr
+    //(`Got wlr value here ${wlr} from cookie`)
+    document.getElementById("wlr").innerHTML = wlr
+    //console.log(wlr)
+};
+function selectOption(option) {
+    const allbuttons = document.querySelectorAll(`input[type="button"]`)
+    allbuttons.forEach((button) => button.classList.remove('selected'))
+    const clickedButton = document.querySelector(`input[type="button"][value="${option}"]`)
+    clickedButton.classList.add('selected')
+};
+
 //HANGMAN GAME HAVE CAUTION WHEN CHANGING!
 /*
 Have the user type a letter into the text box. Once done, they will click the submit button,
