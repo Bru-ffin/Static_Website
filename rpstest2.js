@@ -9,39 +9,44 @@ function rps(userChoice) {
     let result = ""
     if (computerChose === userChoice) {
         result = "draw"
-        totalDraws++
-        document.getElementById("totalDraws").innerHTML = totalDraws
-        wdlRatio = (totalWins + (totalDraws * 0.5)) / totalLosses
-        document.getElementById("wdlr").innerHTML = Math.round(wdlRatio)
-        console.log(wdlRatio)
-    } else if (
+    }
+    else if (
         (computerChose === "paper" && userChoice === "rock") ||
         (computerChose === "rock" && userChoice === "scissors") ||
         (computerChose === "scissors" && userChoice === "paper")
     ) {
         result = "loss";
-        totalLosses++
-        wdlRatio
-        document.getElementById("totalLosses").innerHTML = totalLosses
-    } else {
-        result = "win";
-        totalWins++
-        document.getElementById("totalWins").innerHTML = totalWins
-    }
-    rpsStats(result)
-    console.log(totalWins)
-    sendOutput.innerHTML += `<br>The result was a: ${result}`
-};
-function rpsStats(result) {
-
-    if (result === "win") {
-        console.log(totalWins)
-    }
-    if (result === "loss") {
-        console.log(totalLosses)
     }
     else {
-        console.log(totalDraws)
+        result = "win";
+    };
+    rpsStats(result)
+    sendOutput.innerHTML += `<br>The result was a: ${result}`;
+};
+function rpsStats(result) {
+    let totalWins = document.getElementById("totalWins").innerHTML
+    let totalLosses = document.getElementById("totalLosses").innerHTML
+    let totalDraws = document.getElementById("totalDraws").innerHTML
+    let wdlRatio = document.getElementById("wdlr").innerHTML
+    if (result === "win") {
+        totalWins++
+    }
+    if (result === "loss") {
+        totalLosses++
+    }
+    else {
+        totalDraws++
+    };
+    document.getElementById("totalWins").innerHTML = totalWins
+    document.getElementById("totalLosses").innerHTML = totalLosses
+    document.getElementById("totalDraws").innerHTML = totalDraws
+    if (totalLosses == 0) {
+        document.getElementById("wdlr").innerHTML = "N/A"
+    }
+    else {
+        wdlRatio = (totalWins + (totalDraws / 2)) / totalLosses
+        console.log(wdlRatio)
+        document.getElementById("wdlr").innerHTML = Math.round((wdlRatio + Number.EPSILON) * 100) / 100
     }
 }
 function selectOption(option) {

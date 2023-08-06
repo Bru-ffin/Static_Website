@@ -119,3 +119,7 @@ input[type="text"] {
 p#output {
     font-size: 24px;
 }
+
+.scoreboard {
+    text-align: center;
+}
