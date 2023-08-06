@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios@1.1.2/dist/axios.min.js"></script>
+    <script src="test3.js"></script>
+    <title>test page</title>
+
+</head>
+
+<body>
+    <button onclick="">Click me for messages!</button><br><br>
+    <p>Best Rating: <span id="bestBlitz"></span></p>
+    <form>
+        <input type="text" id="playerId" placeholder="Type Here...">
+        <select id="rtyp">
+            <option value="chess_rapid">Rapid</option>
+            <option value="chess_blitz">Blitz</option>
+            <option value="chess_bullet">Bullet</option>
+        </select>
+        <input type="submit" value="Submit" id="subway"
+            onclick="getChessRating(document.getElementById('playerId').value,document.getElementById('rtyp').value)">
+    </form>
+    <script>
+        document.getElementById("subway").addEventListener("click", function (e) {
+            e.preventDefault()
+        });
+    </script>
+</body>
+
+</html>

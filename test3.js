@@ -1,16 +1,16 @@
-let fakeRequest = (url) => {
-    return new Promise((resolve, reject) => {
-        const delay = Math.floor(Math.random() * (4500)) + 500;
-        setTimeout(() => {
-            if (delay > 4000) {
-                reject('Connection Timed Out.')
-            }
-            else {
-                resolve(`Here is your fake data from ${url}`)
-            }
-        }, delay)
-    });
-}
+// let fakeRequest = (url) => {
+//     return new Promise((resolve, reject) => {
+//         const delay = Math.floor(Math.random() * (4500)) + 500;
+//         setTimeout(() => {
+//             if (delay > 4000) {
+//                 reject('Connection Timed Out.')
+//             }
+//             else {
+//                 resolve(`Here is your fake data from ${url}`)
+//             }
+//         }, delay)
+//     });
+// }
 
 // fakeRequest("oreo/baby")
 //     .then((data) => {
@@ -21,18 +21,18 @@ let fakeRequest = (url) => {
 //         console.log("Request Rejected.")
 //     });
 
-function delayedColorChange(color, delay) {
-    return new Promise((resolve, reject) => {
-        //chance = Math.random()
-        //if (chance > 0.5) {
-        setTimeout(() => {
-            document.body.style.backgroundColor = color
-            resolve();
-            //}, delay)
-        }, delay)
-        //else { reject("I don't wanna change the color! >:(") }
-    })
-}
+// function delayedColorChange(color, delay) {
+//     return new Promise((resolve, reject) => {
+//         //chance = Math.random()
+//         //if (chance > 0.5) {
+//         setTimeout(() => {
+//             document.body.style.backgroundColor = color
+//             resolve();
+//             //}, delay)
+//         }, delay)
+//         //else { reject("I don't wanna change the color! >:(") }
+//     })
+// }
 // delayedColorChange("red", 2000)
 //     .then(() => delayedColorChange("orange", 2000))
 //     .then(() => delayedColorChange("yellow", 2000))
@@ -68,31 +68,31 @@ function delayedColorChange(color, delay) {
 //         console.log(err)
 //     })
 
-async function rainbow() {
-    await delayedColorChange("red", 1000)
-    await delayedColorChange("orange", 1000)
-    await delayedColorChange("yellow", 1000)
-    await delayedColorChange("green", 1000)
-    await delayedColorChange("blue", 1000)
-    await delayedColorChange("indigo", 1000)
-    await delayedColorChange("violet", 1000)
-    return "All Done!"
-};
-async function printRainbow() {
-    await rainbow();
-    console.log("You've reached the Pot of Gold!");
-};
+// async function rainbow() {
+//     await delayedColorChange("red", 1000)
+//     await delayedColorChange("orange", 1000)
+//     await delayedColorChange("yellow", 1000)
+//     await delayedColorChange("green", 1000)
+//     await delayedColorChange("blue", 1000)
+//     await delayedColorChange("indigo", 1000)
+//     await delayedColorChange("violet", 1000)
+//     return "All Done!"
+// };
+// async function printRainbow() {
+//     await rainbow();
+//     console.log("You've reached the Pot of Gold!");
+// };
 
-async function makeTwoRequests() {
-    try {
-        let data1 = await fakeRequest('/page1')
-        console.log(data1)
-    }
-    catch (e) {
-        console.log("The Codebusters are here!")
-        console.log(`The error they're here to fix is: ${e}`)
-    };
-};
+// async function makeTwoRequests() {
+//     try {
+//         let data1 = await fakeRequest('/page1')
+//         console.log(data1)
+//     }
+//     catch (e) {
+//         console.log("The Codebusters are here!")
+//         console.log(`The error they're here to fix is: ${e}`)
+//     };
+// };
 // fetch("https://swapi.dev/api/people/1/")
 //     .then((res) => {
 //         console.log("Resolved!", res);
@@ -176,3 +176,18 @@ const getChessRating = async (id, ratingType) => {
 // const getChessRating = async (id, ratingType) => {
 //     console.log(ratingType);
 // };
+let clickMe = document.getElementById("clickMe")
+function tellUser() {
+    alert("I HAVE BEEN SUMMONED!")
+};
+function humChose(option) {
+    if (option === "rock") {
+        console.log("You picked rock.")
+    }
+    if (option === "paper") {
+        console.log("You picked paper.")
+    }
+    if (option === "scissors") {
+        console.log("You picked scissors.")
+    }
+}

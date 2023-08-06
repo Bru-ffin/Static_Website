@@ -86,17 +86,17 @@ document.addEventListener("DOMContentLoaded", function () {
         }
         return null;
     }
-    const rockButton = document.querySelector('img[data-value="Rock"]');
-    const paperButton = document.querySelector('img[data-value="Paper"]');
-    const scissorsButton = document.querySelector('img[data-value="Scissors"]');
-    const goButton = document.getElementById("startGame");
-    rockButton.addEventListener("click", () => handleOptionClick("Rock"));
-    paperButton.addEventListener("click", () => handleOptionClick("Paper"));
-    scissorsButton.addEventListener("click", () => handleOptionClick("Scissors"));
-    gameStart.addEventListener("click", () => {
-        computerChoice();
-        handsCheck();
-    });
+    // const rockButton = document.querySelector('img[data-value="Rock"]');
+    // const paperButton = document.querySelector('img[data-value="Paper"]');
+    // const scissorsButton = document.querySelector('img[data-value="Scissors"]');
+    // const goButton = document.getElementById("startGame");
+    // rockButton.addEventListener("click", () => handleOptionClick("Rock"));
+    // paperButton.addEventListener("click", () => handleOptionClick("Paper"));
+    // scissorsButton.addEventListener("click", () => handleOptionClick("Scissors"));
+    // gameStart.addEventListener("click", () => {
+    //     computerChoice();
+    //     handsCheck();
+    // });
     function selectOption(option) {
         const allbuttons = document.querySelectorAll(`input[type="button"]`)
         allbuttons.forEach((button) => button.classList.remove('selected'))
@@ -117,22 +117,23 @@ Repeat until the user either guesses the word or runs out of lives.
 */
 //DRY RUN! ^
 //GLOBAL VARIABLES! ↓
-document.getElementById('inputfile')
-    .addEventListener('change', function () {
+// document.getElementById('inputfile')
+//     .addEventListener('change', function () {
 
-        var fr = new FileReader();
-        fr.onload = function () {
-            document.getElementById('output')
-                .textContent = fr.result;
-        }
+//         var fr = new FileReader();
+//         fr.onload = function () {
+//             document.getElementById('output')
+//                 .textContent = fr.result;
+//         }
 
-        fr.readAsText(this.files[0]);
-    })
-const fs = require("fs");
-const text = fs.readFileSync("D:/Code/words.txt", "utf-8");
-const textByLine = text.split("\n");
-const letterRegex = /^[a-zA-Z]$/;
-const stages = [
+//         fr.readAsText(this.files[0]);
+//     })
+// const fs = require("fs");
+// const text = fs.readFileSync("D:/Code/words.txt", "utf-8");
+// const textByLine = text.split("\n");
+// const letterRegex = /^[a-zA-Z]$/;
+//#region hangmanAscii
+/* const stages = [
     `
        +---+
        |   |
@@ -188,146 +189,147 @@ const stages = [
       /|\\  |
       / \\  |
            |
-     =======`
-];
-const sendMessage = document.getElementById("output")
-const gameLives = document.getElementById("lives");
-const gameUsedGuesses = document.getElementById("usedGuesses");
-const gameCorrectGuesses = document.getElementById("correctGuesses");
-const gameIncorrectGuesses = document.getElementById("incorrectGuesses");
-const hangman = document.getElementById("hangStart")
-const input = document.getElementById("userInput").value
-let hangDraw = document.getElementById("hangmanDrawing")
-//GLOBAL VARIABLES: KEEP THESE SAFE!    ↑
-function validateInput(input) {
-    if (!letterRegex.test(input)) {
-        return false;
-    };
-    if (input.length !== 1 || !isLetter(input)) {
-        return false;
-    };
-    return true;
-};
-let lives, chosenWord, wordLength, guessedWord, correctGuesses, incorrectGuesses, usedGuesses;
+     =======` ];
+*/
+//#endregion
+// const sendMessage = document.getElementById("output")
+// const gameLives = document.getElementById("lives");
+// const gameUsedGuesses = document.getElementById("usedGuesses");
+// const gameCorrectGuesses = document.getElementById("correctGuesses");
+// const gameIncorrectGuesses = document.getElementById("incorrectGuesses");
+// const hangman = document.getElementById("hangStart")
+// const input = document.getElementById("userInput").value
+// let hangDraw = document.getElementById("hangmanDrawing")
+// //GLOBAL VARIABLES: KEEP THESE SAFE!    ↑
+// function validateInput(input) {
+//     if (!letterRegex.test(input)) {
+//         return false;
+//     };
+//     if (input.length !== 1 || !isLetter(input)) {
+//         return false;
+//     };
+//     return true;
+// };
+// let lives, chosenWord, wordLength, guessedWord, correctGuesses, incorrectGuesses, usedGuesses;
 
-function initializeGame() {
-    chosenWord = (textByLine[Math.floor(Math.random() * textByLine.length)]).trim().toLowerCase();
-    wordLength = chosenWord.length;
-    guessedWord = "_".repeat(wordLength);
-    lives = 7;
-    correctGuesses = [];
-    incorrectGuesses = [];
-    usedGuesses = [];
-}
-function drawHangman(lives) {
-    const maxLives = 7;
-    const index = maxLives - lives;
-    return stages[index];
-}
+// function initializeGame() {
+//     chosenWord = (textByLine[Math.floor(Math.random() * textByLine.length)]).trim().toLowerCase();
+//     wordLength = chosenWord.length;
+//     guessedWord = "_".repeat(wordLength);
+//     lives = 7;
+//     correctGuesses = [];
+//     incorrectGuesses = [];
+//     usedGuesses = [];
+// }
+// function drawHangman(lives) {
+//     const maxLives = 7;
+//     const index = maxLives - lives;
+//     return stages[index];
+// }
 
-function updateGuessedWord(FchosenWord, letter, FguessedWord) {
-    let newWord = "";
-    for (let i = 0; i < (FchosenWord.length); i++) {
+// function updateGuessedWord(FchosenWord, letter, FguessedWord) {
+//     let newWord = "";
+//     for (let i = 0; i < (FchosenWord.length); i++) {
 
-        if (FchosenWord[i] === letter) {
-            newWord += FchosenWord[i]
-        }
-        else {
-            newWord += FguessedWord[i]
-        }
-    }
-    return newWord
+//         if (FchosenWord[i] === letter) {
+//             newWord += FchosenWord[i]
+//         }
+//         else {
+//             newWord += FguessedWord[i]
+//         }
+//     }
+//     return newWord
 
-}
-function inWord(word, letter) {
-    return word.includes(letter)
-}
-function isLetter(str) {
-    return str.length === 1 && str.match(/[a-z]/i);
-}
-function displayGameState() {
-    sendMessage.innerText = guessedWord;
-    gameLives.innerText = lives;
-    gameCorrectGuesses.innerText = correctGuesses.join(", ")
-    gameIncorrectGuesses.innerText = incorrectGuesses.join(", ")
-}
-function playGame() {
-    while (lives > 0 && guessedWord != chosenWord) {
-        displayGameState();
-        // check if the word has been fully guessed
-        if (guessedWord === chosenWord) {
-            sendMessage.innerText = `\nYou Won! The word was: "${chosenWord}".`
-            return
-        }
-        hangDraw.innerText = drawHangman(lives)
-        sendMessage.innerText = guessedWord
-        gameLives.innerText = lives
-        sendMessage = correctGuesses.join(", ")
-        sendMessage = incorrectGuesses.join(", ")
+// }
+// function inWord(word, letter) {
+//     return word.includes(letter)
+// }
+// function isLetter(str) {
+//     return str.length === 1 && str.match(/[a-z]/i);
+// }
+// function displayGameState() {
+//     sendMessage.innerText = guessedWord;
+//     gameLives.innerText = lives;
+//     gameCorrectGuesses.innerText = correctGuesses.join(", ")
+//     gameIncorrectGuesses.innerText = incorrectGuesses.join(", ")
+// }
+// function playGame() {
+//     while (lives > 0 && guessedWord != chosenWord) {
+//         displayGameState();
+//         // check if the word has been fully guessed
+//         if (guessedWord === chosenWord) {
+//             sendMessage.innerText = `\nYou Won! The word was: "${chosenWord}".`
+//             return
+//         }
+//         hangDraw.innerText = drawHangman(lives)
+//         sendMessage.innerText = guessedWord
+//         gameLives.innerText = lives
+//         sendMessage = correctGuesses.join(", ")
+//         sendMessage = incorrectGuesses.join(", ")
 
-        // receive input from the user
-        const userInput = input.value.trim().toLowerCase();
-        //validate user input
-        if (!validateInput(userInput)) {
-            continue;
-        }
+//         // receive input from the user
+//         const userInput = input.value.trim().toLowerCase();
+//         //validate user input
+//         if (!validateInput(userInput)) {
+//             continue;
+//         }
 
-        // check if the user already used that input
-        if (usedGuesses.includes(userInput)) {
-            sendMessage.innerText = "You already used that letter! Try again.";
-            continue;
-        } else if (correctGuesses.includes(userInput)) {
-            sendMessage.innerText = "You already guessed that letter correctly! Try again"
-            continue;
-        }
-        if (inWord(chosenWord, userInput)) {
-            correctGuesses.push(userInput)
-            guessedWord = updateGuessedWord(chosenWord, userInput, guessedWord)
-            gameShowWord = guessedWord
-            sendMessage.innerText += `\nCorrect guess! The letter "${userInput}" is in the word.`
-        }
-        else {
-            incorrectGuesses.push(userInput)
-            lives--
-        }
-        incorrectGuesses.push(userInput)
-        gameIncorrectGuesses = incorrectGuesses
-        sendMessage += `\nIncorrect guess! The letter "${userInput}" is not in the word.`
-    }
-    if (guessedWord === chosenWord) {
-        sendMessage += `\nYou Won! The word was: "${chosenWord}".`
-    }
-    else {
-        sendMessage += `\nGame Over! The word was: "${chosenWord}".`
-    }
-    return
-}
-function startNewGame() {
-    while (true) {
-        const playAgain = prompt("Do you want to play again? (y/n) ").toLowerCase();
-        if (playAgain === "y") {
-            initializeGame();
-            playGame();
-            usedGuesses = []
-            return startNewGame();
-        } else {
-            sendMessage.innerText = "Thank you for playing Hangman!";
-            break;
-        }
-    }
+//         // check if the user already used that input
+//         if (usedGuesses.includes(userInput)) {
+//             sendMessage.innerText = "You already used that letter! Try again.";
+//             continue;
+//         } else if (correctGuesses.includes(userInput)) {
+//             sendMessage.innerText = "You already guessed that letter correctly! Try again"
+//             continue;
+//         }
+//         if (inWord(chosenWord, userInput)) {
+//             correctGuesses.push(userInput)
+//             guessedWord = updateGuessedWord(chosenWord, userInput, guessedWord)
+//             gameShowWord = guessedWord
+//             sendMessage.innerText += `\nCorrect guess! The letter "${userInput}" is in the word.`
+//         }
+//         else {
+//             incorrectGuesses.push(userInput)
+//             lives--
+//         }
+//         incorrectGuesses.push(userInput)
+//         gameIncorrectGuesses = incorrectGuesses
+//         sendMessage += `\nIncorrect guess! The letter "${userInput}" is not in the word.`
+//     }
+//     if (guessedWord === chosenWord) {
+//         sendMessage += `\nYou Won! The word was: "${chosenWord}".`
+//     }
+//     else {
+//         sendMessage += `\nGame Over! The word was: "${chosenWord}".`
+//     }
+//     return
+// }
+// function startNewGame() {
+//     while (true) {
+//         const playAgain = prompt("Do you want to play again? (y/n) ").toLowerCase();
+//         if (playAgain === "y") {
+//             initializeGame();
+//             playGame();
+//             usedGuesses = []
+//             return startNewGame();
+//         } else {
+//             sendMessage.innerText = "Thank you for playing Hangman!";
+//             break;
+//         }
+//     }
 
-}
-hangman.addEventListener("click", function (e) {
-    e.preventDefault
-    initializeGame();
-    playGame();
-    startNewGame();
-    const userInput = input.value;
-    const addGuess = document.createElement("li");
-    addGuess.innerText = userInput;
-    gameUsedGuesses.append(addGuess);
-    input.value = "";
-})
+// }
+// hangman.addEventListener("click", function (e) {
+//     e.preventDefault
+//     initializeGame();
+//     playGame();
+//     startNewGame();
+//     const userInput = input.value;
+//     const addGuess = document.createElement("li");
+//     addGuess.innerText = userInput;
+//     gameUsedGuesses.append(addGuess);
+//     input.value = "";
+// })
 //END OF HANGMAN CODE!
 //Automatic Chess.com rating updater
 function setBestRating() {

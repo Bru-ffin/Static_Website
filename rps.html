@@ -2,29 +2,35 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8">
+    <meta http-equiv="content-type" content="text/html" charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="Samir's Website" content="A game of Rock, Paper, Scissors against Samir">
     <title>Rock, Paper, Scissors Game</title>
-    <script type="text/javascript" src="samirWebsiteFunctions.js"></script>
     <link rel="stylesheet" type="text/css" href="style.css">
+    <script type="text/javascript" src="rpstest2.js"></script>
 </head>
 
 <body>
     <button id="toggleDarkness" onclick="darkMode()">Dark Mode</button>
     <div class="container">
         <h1>Rock, Paper, Scissors vs Samir</h1>
-        <img src="rock3.png" alt="Rock" onclick="handleOptionClick('rock')">
         <div class="button-row" id="buttons">
-            <button id="paper" onclick="handleOptionClick()"><img src="paper.png" alt="Paper"></button>
+            <button id="rock" onclick="rps('rock')">
+                <img src="rock3.png" alt="Rock">
+            </button>
+            <button id="paper" onclick="rps('paper')"><img src="paper.png" alt="Paper"></button>
             <button id="scissors">
-                <img src="scissors.png" alt="Scissors" onclick="handleOptionClick('scissors')">
+                <img src="scissors.png" alt="Scissors" onclick="rps('scissors')">
             </button>
         </div>
-        <div class="go-button-group">
-            <button id="startGame">GO!</button>
-        </div>
         <p><span id="output"></span></p>
+    </div>
+    <div class="scoreboard">
+        <p>Wins: <span id="totalWins">0</span><br>
+            Losses: <span id="totalLosses">0</span><br>
+            Draws: <span id="totalDraws">0</span><br>
+            W/L Ratio: <span id="wdlr">1</span>
+        </p>
     </div>
 </body>
 

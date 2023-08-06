@@ -5,31 +5,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/axios@1.1.2/dist/axios.min.js"></script>
     <script src="test3.js"></script>
     <title>test page</title>
 
 </head>
 
 <body>
-    <button onclick="makeTwoRequests()">Click me for messages!</button><br><br>
-    <button onclick="printRainbow()">Change Color</button>
-    <p>Best Rating: <span id="bestBlitz"></span></p>
-    <form>
-        <input type="text" id="playerId" placeholder="Type Here...">
-        <select id="rtyp">
-            <option value="chess_rapid">Rapid</option>
-            <option value="chess_blitz">Blitz</option>
-            <option value="chess_bullet">Bullet</option>
-        </select>
-        <input type="submit" value="Submit" id="subway"
-            onclick="getChessRating(document.getElementById('playerId').value,document.getElementById('rtyp').value)">
-    </form>
-    <script>
-        document.getElementById("subway").addEventListener("click", function (e) {
-            e.preventDefault()
-        });
-    </script>
+    <button id="rock" onclick="humChose('rock')"><img src="rock3.png"></button><br><br>
+    <button id="paper" onclick="humChose('paper')"><img src="paper.png"></button><br><br>
+    <button id="scissors" onclick="humChose('scissors')"><img src="scissors.png"></button><br><br>
 </body>
 
 </html>
