@@ -1,8 +1,16 @@
 //dark mode button
-const toggleDarkness = document.getElementById("toggleDarkness")
 function darkMode() {
-    var element = document.body
-    element.classList.toggle("dark-mode")
+    const themeMode = document.getElementById("themeMode").innerHTML
+    if (themeMode === "Dark") {
+        document.getElementById("themeMode").innerHTML = "Light"
+        var element = document.body
+        element.classList.toggle("dark-mode")
+    }
+    else {
+        document.getElementById("themeMode").innerHTML = "Dark"
+        var element = document.body
+        element.classList.toggle("dark-mode")
+    }
 }
 //toggleDarkness.onclick = darkMode;
 //age automation for my "About Me" page 
@@ -46,9 +54,24 @@ function rps(userChoice) {
         loss: "lost",
         draw: "drew"
     };
+    let comRocks = document.getElementById("comRocks").innerHTML
+    let comPapers = document.getElementById("comPapers").innerHTML
+    let comScissors = document.getElementById("comScissors").innerHTML
     let gameResult = ""
     let gameChoices = ["rock", "paper", "scissors"]
     computerChose = gameChoices[Math.floor(Math.random() * gameChoices.length)]
+    if (computerChose === "rock") {
+        comRocks++
+        document.getElementById("comRocks").innerHTML = comRocks
+    }
+    if (computerChose === "paper") {
+        comPapers++
+        document.getElementById("comPapers").innerHTML = comPapers
+    }
+    if (computerChose === "scissors") {
+        comScissors++
+        document.getElementById("comScissors").innerHTML = comScissors
+    }
     sendOutput = document.getElementById("output")
     const comMessage = `The Computer chose ${computerChose}`
     const userMessage = `You chose ${userChoice}`
