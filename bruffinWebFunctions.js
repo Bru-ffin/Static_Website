@@ -106,7 +106,7 @@ function rpsStats(result) {
     if (result === "loss") {
         totalLosses++
     }
-    else {
+    if (result === "draw") {
         totalDraws++
     };
     document.getElementById("totalWins").innerHTML = totalWins
