@@ -30,20 +30,17 @@ function oreoAge() {
     document.getElementById("Dog-age").innerHTML = dogyears;
 }
 //ROCK, PAPER, SCISSORS CODE (HANDLE WITH CAUTION!)
-document.addEventListener('DOMContentLoaded', function () {
+document.addEventListener('DOMContentLoaded', () => {
     const rockButton = document.getElementById('rock');
     const paperButton = document.getElementById('paper');
     const scissorsButton = document.getElementById('scissors');
-
-    rockButton.addEventListener('click', function () {
+    rockButton.addEventListener('click', () => {
         rps('rock');
     });
-
-    paperButton.addEventListener('click', function () {
+    paperButton.addEventListener('click', () => {
         rps('paper');
     });
-
-    scissorsButton.addEventListener('click', function () {
+    scissorsButton.addEventListener('click', () => {
         rps('scissors');
     });
     intializeStats();
@@ -54,54 +51,59 @@ function rps(userChoice) {
         loss: "lost",
         draw: "drew"
     };
-    let comRocks = document.getElementById("comRocks").innerHTML
-    let comPapers = document.getElementById("comPapers").innerHTML
-    let comScissors = document.getElementById("comScissors").innerHTML
-    let gameResult = ""
-    let gameChoices = ["rock", "paper", "scissors"]
-    computerChose = gameChoices[Math.floor(Math.random() * gameChoices.length)]
-    if (computerChose === "rock") {
-        comRocks++
-        document.getElementById("comRocks").innerHTML = comRocks
-    }
-    if (computerChose === "paper") {
-        comPapers++
-        document.getElementById("comPapers").innerHTML = comPapers
-    }
-    if (computerChose === "scissors") {
-        comScissors++
-        document.getElementById("comScissors").innerHTML = comScissors
-    }
-    sendOutput = document.getElementById("output")
-    const comMessage = `The Computer chose ${computerChose}`
-    const userMessage = `You chose ${userChoice}`
-    sendOutput.innerHTML = comMessage
-    sendOutput.innerHTML += `<br>${userMessage}`
-    let result = ""
+    const elements = {
+        comRocks: document.getElementById("comRocks"),
+        comPapers: document.getElementById("comPapers"),
+        comScissors: document.getElementById("comScissors"),
+        sendOutput: document.getElementById("output")
+    };
+    const gameChoices = ["rock", "paper", "scissors"]
+    const secureRandomIndex = generateSecureRandomIndex(gameChoices.length);
+    const computerChose = gameChoices[secureRandomIndex];
+    const choiceElements = {
+        rock: elements.comRocks,
+        paper: elements.comPapers,
+        scissors: elements.comScissors
+    };
+    choiceElements[computerChose].innerHTML++;
+    const comMessage = `The Computer chose ${computerChose}`;
+    const userMessage = `You chose ${userChoice}`;
+    elements.sendOutput.innerHTML = `${comMessage}<br>${userMessage}`;
+    let result = "";
     if (computerChose === userChoice) {
-        result = "draw"
-    }
-    else if (
+        result = "draw";
+    } else if (
         (computerChose === "paper" && userChoice === "rock") ||
         (computerChose === "rock" && userChoice === "scissors") ||
         (computerChose === "scissors" && userChoice === "paper")
     ) {
         result = "loss";
-    }
-    else {
+    } else {
         result = "win";
-    };
-    rpsStats(result)
-    gameResult = pastTense[result]
-    sendOutput.innerHTML += `<br>You ${gameResult}`;
+    }
+    rpsStats(result);
+    const gameResult = pastTense[result];
+    elements.sendOutput.innerHTML += `<br>You ${gameResult}`;
 };
+function generateSecureRandomIndex(max) {
+    const array = new Uint32Array(1);
+    window.crypto.getRandomValues(array);
+    return array[0] % max;
+}
 function rpsStats(result) {
-    let totalWins = document.getElementById("totalWins").innerHTML
-    let totalLosses = document.getElementById("totalLosses").innerHTML
-    let totalDraws = document.getElementById("totalDraws").innerHTML
-    let wlRatio = document.getElementById("wlr").innerHTML
+    const totalWinsElement = document.getElementById("totalWins");
+    const totalLossesElement = document.getElementById("totalLosses");
+    const totalDrawsElement = document.getElementById("totalDraws");
+    const wlrElement = document.getElementById("wlr");
+    const comRocksElement = document.getElementById("comRocks");
+    const comPapersElement = document.getElementById("comPapers");
+    const comScissorsElement = document.getElementById("comScissors");
+    let totalWins = parseInt(totalWinsElement.innerHTML);
+    let totalLosses = parseInt(totalLossesElement.innerHTML);
+    let totalDraws = parseInt(totalDrawsElement.innerHTML);
     if (result === "win") {
         totalWins++
+        console.log(totalWins)
     }
     if (result === "loss") {
         totalLosses++
@@ -109,37 +111,40 @@ function rpsStats(result) {
     if (result === "draw") {
         totalDraws++
     };
-    document.getElementById("totalWins").innerHTML = totalWins
-    document.getElementById("totalLosses").innerHTML = totalLosses
-    document.getElementById("totalDraws").innerHTML = totalDraws
-    if (totalLosses == 0) {
-        document.getElementById("wlr").innerHTML = "N/A"
+    totalWinsElement.innerHTML = totalWins;
+    totalLossesElement.innerHTML = totalLosses;
+    totalDrawsElement.innerHTML = totalDraws;
+    let wlRatio = 0;
+    if (totalLosses > 0) {
+        wlRatio = totalWins / totalLosses;
     }
-    else {
-        wlRatio = (totalWins / totalLosses)
-        let wlr = Math.round((wlRatio + Number.EPSILON) * 100) / 100
-        document.getElementById("wlr").innerHTML = wlr
-        //onsole.log(`UPDATING WLR HTML span to ${wlr}`)
-    }
+    const roundedWLRatio = parseFloat(wlRatio).toFixed(2)
+    wlrElement.innerHTML = roundedWLRatio;
+    const comRocks = parseInt(comRocksElement.innerHTML);
+    const comPapers = parseInt(comPapersElement.innerHTML);
+    const comScissors = parseInt(comScissorsElement.innerHTML);
     if (navigator.cookieEnabled) {
         setCookie("wins", totalWins, 1);
+        console.log("setting wins...")
         setCookie("losses", totalLosses, 1);
+        console.log("setting losses...")
         setCookie("draws", totalDraws, 1);
-        wlr = Math.round((wlRatio + Number.EPSILON) * 100) / 100
-        setCookie("wlr", wlr, 1);
+        console.log("setting draws...")
+        setCookie("wlr", roundedWLRatio, 1);
+        setCookie("comRocks", comRocks, 1);
+        setCookie("comPapers", comPapers, 1);
+        setCookie("comScissors", comScissors, 1);
     }
     else {
-        console.log("YOU DO NOT HAVE COOKIES ENABLED! SCORES WON'T BE SAVED!")
+        alert("YOU DO NOT HAVE COOKIES ENABLED! SCORES WON'T BE SAVED!")
     };
-    //console.log(`Setting WLR to ${wlr}...`)
 };
-//THE ISSUE IS IN SET OR GET COOKIE! (only affects wlr)
+
 function setCookie(name, value, daysToLive) {
-    const date = new Date();
-    date.setTime(date.getTime() + (daysToLive * 24 * 60 * 1000))
-    let expires = "expires=" + date.toUTCString();
-    document.cookie = `${name}=${value}; ${expires}`
-    //console.log(`Setting cookie ${name} to ${value}`)
+    const expirationDate = new Date(Date.now() + daysToLive * 24 * 60 * 1000).toUTCString();
+    //console.log(daysToLive, name, value)
+    document.cookie = `${name}=${value}; expires=${expirationDate}`;
+    //console.log(document.cookie)
 };
 function deleteCookie(name) {
     setCookie(name, null, null);
@@ -147,34 +152,55 @@ function deleteCookie(name) {
 function getCookie(name) {
     const cDecoded = decodeURIComponent(document.cookie)
     const cArray = cDecoded.split("; ");
-    for (let i = 0; i < cArray.length; i++) {
-        const cookie = cArray[i]
-        const [cookieName, cookieValue] = cookie.split("=")
-        if (cookieName == name) {
-            //console.log(cookieValue)
-            return Number(cookieValue)
-        }
-    };
+    const cookie = cArray.find(cookie => cookie.startsWith(`${name}=`))
+    if (cookie) {
+        const [, cookieValue] = cookie.split("=")
+        return Number(cookieValue);
+    }
     return null;
 };
 function intializeStats() {
-    wins = getCookie("wins")
-    document.getElementById("totalWins").innerHTML = wins
-    losses = getCookie("losses")
-    document.getElementById("totalLosses").innerHTML = losses
-    draws = getCookie("draws")
-    document.getElementById("totalDraws").innerHTML = draws
-    wlr = getCookie("wlr")
-    if (wlr !== null) {
-        wlr = Math.round((wlr + Number.EPSILON) * 100) / 100;
+    const wins = getCookie("wins");
+    const losses = getCookie("losses");
+    const draws = getCookie("draws");
+    let wlr = getCookie("wlr");
+    let comRocks = getCookie("comRocks");
+    let comPapers = getCookie("comPapers");
+    let comScissors = getCookie("comScissors");
+    //console.log(getCookie("wins"));
+    if (isNaN(wins)) {
+        document.getElementById("totalWins").innerHTML = 0;
     }
     else {
-        wlr = "N/A"
+        document.getElementById("totalWins").innerHTML = wins;
     }
-    document.getElementById("wlr").innerHTML = wlr
-    //(`Got wlr value here ${wlr} from cookie`)
-    document.getElementById("wlr").innerHTML = wlr
-    //console.log(wlr)
+    if (isNaN(losses)) {
+        document.getElementById("totalLosses").innerHTML = 0;
+    }
+    else {
+        document.getElementById("totalLosses").innerHTML = losses;
+    }
+    if (isNaN(draws)) {
+        document.getElementById("totalDraws").innerHTML = 0;
+    }
+    else {
+        document.getElementById("totalDraws").innerHTML = draws;
+    }
+    if (wlr !== null && !isNaN(wlr)) {
+        wlr = parseFloat(wlr).toFixed(2);
+    } else {
+        wlr = "N/A";
+    }
+    if (!isNaN(comRocks)) {
+        document.getElementById("comRocks").innerHTML = comRocks;
+    }
+    if (!isNaN(comPapers)) {
+        document.getElementById("comPapers").innerHTML = comPapers;
+    }
+    if (!isNaN(comScissors)) {
+        document.getElementById("comScissors").innerHTML = comScissors;
+    }
+    document.getElementById("wlr").innerHTML = wlr;
 };
 function selectOption(option) {
     const allbuttons = document.querySelectorAll(`input[type="button"]`)
