@@ -33,7 +33,7 @@ incorrectGuesses is the list of incorrectly guessed letters from the user
 */
 const prompt = require('prompt-sync')();
 const fs = require("fs");
-const text = fs.readFileSync("D:/Code/words.txt", "utf-8");
+const text = fs.readFileSync("words.txt", "utf-8");
 const textByLine = text.split("\n")
 const letterRegex = /^[a-zA-Z]$/;
 const stages = [

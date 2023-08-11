@@ -27,6 +27,7 @@ function initializeGame() {
     chosenWord = (hangmanWords[Math.floor(Math.random() * hangmanWords.length)]).trim().toLowerCase();
     wordLength = chosenWord.length;
     guessedWord = "_".repeat(wordLength).split('').join(' ');
+    console.log(`setting ${guessedWord}...`)
     document.getElementById("guessedWord").innerHTML = guessedWord
     lives = 7;
     document.getElementById("lives").innerHTML = lives
@@ -43,16 +44,28 @@ function hangImage(lives) {
     document.getElementById("hangmanImage").src = `hangman${index}.png`
 }
 //updates guessed word using the actual word, guessed letter, and current state of the word
-function updateGuessedWord(FchosenWord, letter, FguessedWord) {
+function updateGuessedWord(chosenWord, letter, guessedWord) {
     let newWord = "";
-    for (let i = 0; i < (FchosenWord.length); i++) {
-
-        if (FchosenWord[i] === letter) {
-            newWord += FchosenWord[i]
+    console.log("User letter recieved by function ", letter);
+    console.log(document.getElementById("guessedWord"));
+    for (let i = 0; i < (chosenWord.length); i++) {
+        //console.log(`Original guessedWord: ${guessedWord}`)
+        if (chosenWord[i] === letter) {
+            newWord += chosenWord[i]
+            //console.log(`adding ${chosenWord[i]} (from chosenWord)`)
         }
         else {
-            newWord += FguessedWord[i]
+            if (guessedWord[i] == " " || guessedWord[i] == undefined) {
+                console.log("something ain't right", letter)
+                guessedWord[i] = "_"
+                newWord += guessedWord[i]
+            }
+            else {
+                newWord += guessedWord[i]
+                //console.log(`adding ${guessedWord[i]} (from guessedWord 2nd else)`)
+            }
         }
+        console.log(`New guessedWord: ${guessedWord}`)
     }
     return newWord
 }
@@ -86,7 +99,9 @@ function playGame() {
     console.log(chosenWord)
     if (inWord(chosenWord, userInput)) {
         correctGuesses.push(userInput);
-        guessedWord = updateGuessedWord(chosenWord, userInput, guessedWord);
+        console.log("updating guessed word", userInput.length)
+        updateGuessedWord(chosenWord, userInput, guessedWord);
+        //document.getElementById("guessedWord").innerHTML = guessedWord
         document.getElementById("output").innerHTML = `Correct guess! The letter "${userInput}" is in the word.`
     }
     else {
