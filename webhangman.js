@@ -26,7 +26,7 @@ let result = "playing";
 function initializeGame() {
     chosenWord = (hangmanWords[Math.floor(Math.random() * hangmanWords.length)]).trim().toLowerCase();
     wordLength = chosenWord.length;
-    guessedWord = "_".repeat(wordLength).split('').join(' ');
+    guessedWord = "_".repeat(wordLength);
     console.log(`setting ${guessedWord}...`)
     document.getElementById("guessedWord").innerHTML = guessedWord
     lives = 7;
@@ -44,34 +44,41 @@ function hangImage(lives) {
     document.getElementById("hangmanImage").src = `hangman${index}.png`
 }
 //updates guessed word using the actual word, guessed letter, and current state of the word
-function updateGuessedWord(chosenWord, letter, guessedWord) {
+function updateGuessedWord(fchosenWord, letter, fguessedWord) {
+    //the letter is somewhere in the guessed word. Replace the "_" at appropriate location 
+    // in the guessedword span with the letter where it belongs
+
     let newWord = "";
     console.log("User letter recieved by function ", letter);
     console.log(document.getElementById("guessedWord"));
-    for (let i = 0; i < (chosenWord.length); i++) {
+    let spanword = document.getElementById("guessedWord").innerHTML.trim();
+    for (let i = 0; i < (fchosenWord.length); i++) {
         //console.log(`Original guessedWord: ${guessedWord}`)
-        if (chosenWord[i] === letter) {
-            newWord += chosenWord[i]
-            //console.log(`adding ${chosenWord[i]} (from chosenWord)`)
+        if (fchosenWord[i] === letter) {
+            console.log(`letter ${fchosenWord[i]} matches letter ${spanword[i]}`)
+            newWord += fchosenWord[i]
+            console.log(`adding ${fchosenWord[i]} (from fchosenWord)`)
         }
         else {
-            if (guessedWord[i] == " " || guessedWord[i] == undefined) {
-                console.log("something ain't right", letter)
-                guessedWord[i] = "_"
-                newWord += guessedWord[i]
+            if (spanword[i] == " ") {
+                console.log("something ain't right", spanword[i])
+                spanword[i] = "_"
+                //newWord += spanword[i]
             }
             else {
-                newWord += guessedWord[i]
-                //console.log(`adding ${guessedWord[i]} (from guessedWord 2nd else)`)
+                newWord += spanword[i]
+                console.log(`adding ${spanword[i]} (from spanword 2nd else)`)
             }
         }
-        console.log(`New guessedWord: ${guessedWord}`)
+        console.log(`New guessedWord: ${newWord}`)
+        guessedWord = newWord;
+        document.getElementById("guessedWord").innerHTML = newWord;
     }
     return newWord
 }
 //checks for letter in the word
-function inWord(chosenWord, letter) {
-    return chosenWord.includes(letter)
+function inWord(fchosenWord, letter) {
+    return fchosenWord.includes(letter)
 }
 //checks if input is letter
 function isLetter(str) {
@@ -147,6 +154,7 @@ document.addEventListener("DOMContentLoaded", () => {
     playGame();
     const startButton = document.getElementById("start")
     const userInput = document.getElementById("userInput")
+    const resetButton = document.getElementById("reset")
     startButton.addEventListener("click", () => {
         console.log("I worked!")
         if (lives === 0 || result === "win") {
@@ -163,5 +171,9 @@ document.addEventListener("DOMContentLoaded", () => {
             playGame();
             document.getElementById("userInput").value = ""
         }
+    })
+    resetButton.addEventListener("click", () => {
+        initializeGame();
+        playGame();
     })
 });
