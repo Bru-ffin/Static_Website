@@ -13,8 +13,9 @@
     <script type="text/javascript" src="webhangman.js"></script>
 </head>
 
-<body>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="">
+<body class="hangman">
+    <!--Navigation Bar-->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark" data-bs-theme="dark">
         <div class="container-fluid">
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
@@ -27,7 +28,7 @@
                         <a class="nav-link active" aria-current="page" href="/">Home</a>
                     </li>
                     <li class="nav-item">
-                        <button class="btn btn-outline-dark" onclick="darkMode()"><span id="themeMode">Dark</span> Mode
+                        <button class="btn btn-outline-light" onclick="darkMode()"><span id="themeMode">Dark</span> Mode
                         </button>
                     </li>
                     <li class="nav-item dropdown">
@@ -42,6 +43,9 @@
                             </li>
                             <li><a class="dropdown-item" href="#">N/A</a></li>
                         </ul>
+                    <li class="nav-item">
+                        <button id="reset" class="btn btn-outline-danger">Reset</button>
+                    </li>
                     </li>
                 </ul>
                 <form class="d-flex" role="search">
@@ -51,24 +55,61 @@
             </div>
         </div>
     </nav>
+    <!--End of Navigaton Bar-->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
         crossorigin="anonymous"></script>
-    <input type="text" id="userInput" placeholder="Type Here...">
-    <button class="btn-outline-success" id="start">Submit</button><br><br>
-    <p><span id="output"></span></p>
-    <button class="btn btn-outline-danger" id="reset">Reset</button><br><br>
-    <label>Word:</label><br>
-    <p><span id="guessedWord"></span></p><br>
-    <label>Lives Left:</label><br>
-    <p><span id="lives"></span></p><br>
-    <label>Used Guesses:</label><br>
-    <ul id="usedGuesses"></ul><br>
-    <label>Correct Guesses:</label><br>
-    <ul id="correctGuesses"></ul><br>
-    <label>Incorrect Guesses:</label><br>
-    <ul id="incorrectGuesses"></ul><br>
-    <img id="hangmanImage" src="hangman7.png">
+    <div class="content-cotainer d-flex align-items-center justify-content-center vh-100 flex-column">
+        <div class="container">
+            <h1 id="hangman-header">Brainteasers Await: Decode Bruffin's Words</h1>
+            <img id="hangmanImage" src="hangman7.png"><br>
+            <label>Word:</label><br>
+            <span id="word" class="letters-span">
+                <span id="letters"></span>
+            </span>
+            <span id="output"></span>
+        </div>
+        <div class="keyboard d-flex flex-column align-items-center mt-3">
+            <div class="row one d-flex justify-content-center">
+                <button id="q" class="keyboard-button rounded">Q</button>
+                <button id="w" class="keyboard-button rounded">W</button>
+                <button id="e" class="keyboard-button rounded">E</button>
+                <button id="r" class="keyboard-button rounded">R</button>
+                <button id="t" class="keyboard-button rounded">T</button>
+                <button id="y" class="keyboard-button rounded">Y</button>
+                <button id="u" class="keyboard-button rounded">U</button>
+                <button id="i" class="keyboard-button rounded">I</button>
+                <button id="o" class="keyboard-button rounded">O</button>
+                <button id="p" class="keyboard-button rounded">P</button>
+            </div>
+            <div class="row two d-flex justify-content-center">
+                <button id="a" class="keyboard-button rounded">A</button>
+                <button id="s" class="keyboard-button rounded">S</button>
+                <button id="d" class="keyboard-button rounded">D</button>
+                <button id="f" class="keyboard-button rounded">F</button>
+                <button id="g" class="keyboard-button rounded">G</button>
+                <button id="h" class="keyboard-button rounded">H</button>
+                <button id="j" class="keyboard-button rounded">J</button>
+                <button id="k" class="keyboard-button rounded">K</button>
+                <button id="l" class="keyboard-button rounded">L</button>
+            </div>
+            <div class="row three d-flex justify-content-center">
+                <button id="z" class="keyboard-button rounded">Z</button>
+                <button id="x" class="keyboard-button rounded">X</button>
+                <button id="c" class="keyboard-button rounded">C</button>
+                <button id="v" class="keyboard-button rounded">V</button>
+                <button id="b" class="keyboard-button rounded">B</button>
+                <button id="n" class="keyboard-button rounded">N</button>
+                <button id="m" class="keyboard-button rounded">M</button>
+            </div>
+        </div>
+        <p>Lives Left: <span id="lives"></span></p>
+        <p>Correct Guesses:
+            <span id="correctGuesses"></span>
+        </p>Incorrect Guesses:
+        <span id="incorrectGuesses"></span><br>
+    </div>
+    </div>
 </body>
 
 </html>
