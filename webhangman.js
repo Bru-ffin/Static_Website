@@ -3,6 +3,29 @@ const hangmanWords = ['apple', 'oreo', 'bonnet', 'water', 'mouse', 'keyboard', '
 const acceptedKeys = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',];
 const letterRegex = /^[a-zA-Z]$/;
 //GLOBAL VARIABLES: KEEP THESE SAFE!    ↑
+function buildKeyboard() {
+    const rows = {
+        one: ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+        two: ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+        three: ["Z", "X", "C", "V", "B", "N", "M"]
+    }
+    const keyboardDiv = document.getElementById("keyboard");
+    Object.entries(rows).forEach(([row, letters]) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.classList.add("row", row, "d-flex", "justify-content-center");
+        letters.forEach(letter => {
+            const keyButton = document.createElement("button");
+            keyButton.disabled = false;
+            keyButton.addEventListener('click', clickEventListener);
+            keyButton.setAttribute("id", letter.toLowerCase());
+            keyButton.classList.add("keyboard-button", "rounded");
+            keyButton.textContent = letter;
+            rowDiv.appendChild(keyButton);
+        })
+        keyboardDiv.appendChild(rowDiv);
+    })
+}
+document.getElementsByClassName
 function validateInput(input) {
     if (!letterRegex.test(input)) {
         return false;
@@ -14,32 +37,41 @@ function validateInput(input) {
 };
 let lives, chosenWord, wordLength, guessedWord, correctGuesses, incorrectGuesses, usedGuesses;
 let result = 'playing';
-function seconds(num) {
-    num = num / 1000
-    return num;
-}
+// function seconds(num) {
+//     num = num / 1000
+//     return num;
+// }
 //sets the value for all necessary variables and create the underscores
 function keyDownEventListener(e) {
+    e.preventDefault();
     if (acceptedKeys.includes(String(e.key))) {
-        document.getElementById(String(e.key)).click()
+        const btn = document.getElementById(String(e.key))
+        btn.classList.add("active")
+        btn.setAttribute("aria-pressed", "true")
+        //btn.click()
+        //moved the click to KeyUp. Dirty way to hard set css for button down and up
+    }
+}
+function keyUpEventListener(e) {
+    e.preventDefault();
+    if (acceptedKeys.includes(String(e.key))) {
+        const btn = document.getElementById(String(e.key))
+        btn.classList.remove("active")
+        btn.setAttribute("aria-pressed", "false")
+        btn.click()
     }
 }
 function clickEventListener() {
+    // this.classList.add("active")
+    this.setAttribute("aria-pressed", "true")
     playGame(String(this.innerHTML).toLowerCase());
+    document.getElementById(String(this.innerHTML).toLowerCase()).classList.add("key-used")
     //console.log(String(this.innerHTML).toLowerCase())
 }
 function initializeGame() {
-    const keyboardButtons = document.querySelectorAll('.keyboard-button');
-    keyboardButtons.forEach(button => {
-        button.disabled = false;
-        button.addEventListener('click', clickEventListener);
-    })
-    document.addEventListener('keydown', (e) => {
-        if (String(e.key) === "ArrowLeft") {
-            console.log("You are, my fire. The one, desire. Believe, when I say, 'I want it that way!' Tell me why: 'Ain't nothin but a heartache!' Tell me why: 'Ain't nothin' but a mistake!' Tell me why: 'I never wanna hear you say:' 'I want it that way!' ")
-        }
-    });
+    buildKeyboard();
     document.addEventListener("keydown", keyDownEventListener);
+    document.addEventListener("keyup", keyUpEventListener);
     chosenWord = (hangmanWords[Math.floor(Math.random() * hangmanWords.length)]).trim().toLowerCase();
     wordLength = chosenWord.length;
     guessedWord = '_'.repeat(wordLength);
@@ -177,11 +209,11 @@ function endGame(result) {
     else if (result === 'lose') {
         document.getElementById('output').innerHTML = `Game Over! The word was ${chosenWord}.`
     }
-    removeEventListener("keydown", keyDownEventListener)
+    document.removeEventListener("keydown", keyDownEventListener)
     const keyboardButtons = document.querySelectorAll('.keyboard-button');
     keyboardButtons.forEach(button => {
         button.disabled = true;
-        removeEventListener("click", clickEventListener);
+        button.removeEventListener("click", clickEventListener);
     })
 }
 document.addEventListener('DOMContentLoaded', () => {

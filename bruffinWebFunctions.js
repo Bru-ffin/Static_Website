@@ -224,5 +224,4 @@ function setBestRating() {
     }
     req.open("GET", "https://api.chess.com/pub/player/bruffin/stats");
     req.send();
-
 };
