@@ -1,0 +1,21 @@
+Record a click
+set value to x or o of clicked square
+disable clicking
+check for victory condition
+	Repeat Until victory or defeat
+	if (victory){
+		stopGame
+	}
+	else if(defeat){
+		stopGame
+	}
+	else{
+		computer plays
+	}
+how can i dynamically create the keyboard in hangman
+how do i change the shadow color of the keyboard button while a key is pressed down
+how do i make the content of a page automatically fit within the page
+how do i make the text content of a div take up 100% of the div
+how do i keep the width and height of my generated boxes in hangman constant
+
+

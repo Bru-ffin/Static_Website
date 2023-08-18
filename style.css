@@ -118,11 +118,13 @@ button {
 }
 
 .tokenX {
-    color: rgb(43, 114, 10)
+    color: rgb(43, 114, 10);
+    font-size: 180px;
 }
 
 .tokenO {
-    color: rgb(136, 25, 183)
+    color: rgb(136, 25, 183);
+    font-size: 180px;
 }
 
 .keyboard-button {
