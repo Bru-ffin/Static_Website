@@ -7,13 +7,39 @@ html {
 }
 
 body {
-    background-color: white;
-    color: black;
+    height: 100vh;
+    background-color: black;
+    color: white;
     margin: 0;
     font-size: 25px;
-    transition: 1s background-color;
+    transition: background-color 1s;
     text-align: center;
     outline: none;
+}
+
+.bruffinInfo {
+    height: 100vh;
+    vertical-align: middle;
+    justify-content: center;
+}
+
+.wrapper {
+    display: flex;
+    width: 100%;
+    align-items: stretch;
+}
+
+.navbar {
+    transition: 1s background-color;
+}
+
+.nav-link {
+    color: white;
+    transition: 1s color;
+}
+
+.dark-nav-link {
+    color: black;
 }
 
 td {
@@ -57,7 +83,7 @@ button {
     justify-content: center;
 }
 
-.grid {
+.board {
     display: grid;
     grid-template-rows: repeat(3, 1fr);
     grid-auto-columns: calc((100vh - 3em)/3);
@@ -65,7 +91,7 @@ button {
     height: 100vh;
 }
 
-.grid-item {
+.cell {
     background-color: transparent;
     border: solid white;
     justify-content: center;
@@ -75,40 +101,11 @@ button {
     font-size: 150px;
 }
 
-.grid-item:nth-child(1) {
-    background-color: transparent;
-    border: solid white;
-    border-top-left-radius: 50px;
-}
-
-.grid-item:nth-child(3) {
-    background-color: transparent;
-    border: solid white;
-    border-bottom-left-radius: 50px;
-}
-
-.grid-item:nth-child(7) {
-    background-color: transparent;
-    border: solid white;
-    border-top-right-radius: 50px;
-}
-
-.grid-item:nth-child(9) {
-    background-color: transparent;
-    border: solid white;
-    border-bottom-right-radius: 50px;
-}
-
 .keyboard {
     display: flex;
     flex-direction: column;
     align-items: center;
     margin-top: 20px;
-}
-
-.row {
-    width: 100%;
-    height: 60px;
 }
 
 .one,
@@ -199,9 +196,9 @@ img {
     align-items: center;
 }
 
-.dark-mode {
-    background-color: black;
-    color: white;
+.light-mode {
+    background-color: #fee5c0;
+    color: black;
 }
 
 ul {

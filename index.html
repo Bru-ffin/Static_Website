@@ -2,8 +2,8 @@
 <html lang="en">
 
 <head>
-    <script type="text/javascript" src=" bruffinWebFunctions.js"></script>
-    <meta charset="utf-8">
+    <script type="text/javascript" src="bruffinWebFunctions.js"></script>
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="Samir's Website" content="Various Pieces of Information About Samir">
     <title>About Page</title>
@@ -16,7 +16,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
         crossorigin="anonymous"></script>
-    <nav class="navbar navbar-expand-lg bg-body-tertiary" data-bs-theme="">
+    <nav id="navbar" class="navbar navbar-expand-lg bg-dark" data-bs-theme="">
         <div class="container-fluid">
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
                 data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
@@ -26,10 +26,9 @@
             <div class="collapse navbar-collapse" id="navbarSupportedContent">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="/">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <button class="btn btn-outline-dark" onclick="darkMode()"><span id="themeMode">Dark</span> Mode
+                        <button id="themeButton" class="btn btn-outline-light" onclick="themeMode()"><span
+                                id="themeMode">Light</span>
+                            Mode
                         </button>
                     </li>
                     <li class="nav-item dropdown">
@@ -54,39 +53,25 @@
             </div>
         </div>
     </nav>
-    <div class="container-fluid">
-        I am an avid Chess player with a peak rating of <span id="bestBlitz"></span> in Blitz and <span
-            id="bestRapid"></span>
-        in Rapid on
-        <a href="https://www.chess.com" target="_blank">
-            chess.com
-            <script>
-                setBestRating();
-            </script>
+    <div class="bruffinInfo container-fluid">
+        &#9823 <br>Peak Blitz: <span id="bestBlitz"></span><br>Peak Rapid: <span id="bestRapid"></span>
+        <script>
+            setBestRating();
+        </script>
         </a><br>
-        <ul>
-            <a href="https://www.chess.com/member/bruffin" target="_blank">
-                My Chess Profile
-            </a>
-        </ul>
-
-        I produce beats using FL Studio and upload them to
-        <a href="https://soundcloud.com/" target="_blank">
-            Soundcloud
-        </a><br>
-        <ul>
-            <a href="https://soundcloud.com/bruffin-576643576" target="_blank">
-                My Soundcloud Page
-            </a>
-        </ul>
-        I have been learning to play piano for the past few months
-
-        I enjoy playing sports such as basketball and football
-        <p>
-            <a href="/">
-                Return Home?
-            </a>
-        </p>
+        <a href="https://www.chess.com/member/bruffin" target="_blank">
+            My Chess Profile
+        </a>
+        <br>
+        <a href="https://soundcloud.com/bruffin-576643576" target="_blank">
+            &#9729
+        </a>
+        <br>
+        &#127929
+        &#127936
+        &#127944
+        <br>
+        <a href="https://bruffin.net/bruffin-school-essay.html" target="_blank">School Essay</a>
     </div>
 </body>
 

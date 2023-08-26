@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bruffin's School Essay</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-4bw+/aepP/YC94hEpVNVgiZdgIC5+VKNBQNGCHeKRQN+PtmoHDEXuppvnDJzQIu9" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" rel="noopener" target="_blank" href="style.css">
+    <link rel="stylesheet" type="text/css" rel="noopener" target="_blank" href="essay.css">
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-HwwvtgBNo3bZJJLYd8oVXjrBZt8cqVSpeBNS5n7C8IVInixGAoxmnlMuBnhbgrkm"
+        crossorigin="anonymous"></script>
+    <script src="bruffinWebFunctions.js"></script>
+    <div class="container-fluid">
+        <div class=row>
+            <!--Sidebar-->
+            <nav class="col-md-3 col-lg-2 d-md-block sidebar">
+                <button class="btn btn-link nav-link" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#tocCollapse" aria-expanded="false" aria-controls="tocCollapse">
+                    <h2 class="display-5">Table of Contents</h2>
+                </button>
+                <div class="collapse" id="tocCollapse">
+                    <ul class="nav flex-column">
+                        <li class="nav-item"><a class="nav-link" href="#Intro">Short Introduction</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Point1">What Experience do I Have in Computer
+                                Science?</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Point2">What do I Bring to the Table?</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#Point3">Why am I Interested in Computer
+                                Science?</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#Point4">Why is Computer Science Important to
+                                Me?</a>
+                        </li>
+                        <li class="nav-item"><a class="nav-link" href="#Summary">What Exactly am I trying to Say?</a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+            <!--Navbar-->
+            <nav id="navbar" class="navbar navbar-expand-lg bg-dark" data-bs-theme="">
+                <div class="container-fluid">
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                            <li class="nav-item">
+                                <a id="nav-link" class="nav-link" aria-current="page" href="/">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <button id="themeButton" class="btn btn-outline-light" onclick="themeMode()"><span
+                                        id="themeMode">Light</span>
+                                    Mode
+                                </button>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a id="nav-link" class="nav-link dropdown-toggle" href="#" role="button"
+                                    data-bs-toggle="dropdown" aria-expanded="false">
+                                    Games
+                                </a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="hangman.html">Hangman</a></li>
+                                    <li><a class="dropdown-item" href="rps.html">Rock, Paper, Scissors</a></li>
+                                    <li>
+                                        <hr class="dropdown-divider">
+                                    </li>
+                                    <li><a class="dropdown-item" href="#">N/A</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                        <form class="d-flex" role="search">
+                            <input class="form-control me-2" type="search" placeholder="Search" aria-label="Search">
+                            <button class="btn btn-outline-success" type="submit">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </nav>
+            <main class="col-md-9 col-lg-10 ml-sm-auto">
+                <div class="container">
+                    <h1 class="display-3">Bruffin's Computer Science Essay</h1>
+                    <h2 id="Intro" class="display-5">Short Introduction:</h2>
+                    <p>Computers are used to create, enhance, and run most things in our lives today.
+                        From
+                        ordering
+                        food to
+                        broadcasting
+                        sports to performing surgery. This is why I find computers fascinating.
+                    </p>
+                    <h2 id="Point1" class="display-5">What Experience do I Have in Computer Science?</h2>
+                    <p>I have learned a few things about computers at home and I would like to have the chance to build
+                        upon those
+                        skills.
+                        Some of the things that I have learned include <b>Python</b>, <b>HTML</b>, <b>Javascript</b>,
+                        <b>CSS</b>,
+                        and <b>SQL</b>.
+                        Using this
+                        knowledge, I have created web pages and written some basic python scripts to improve my
+                        understanding.
+                        I've
+                        created a few scripts over the years.
+                        I've made programs that can play hangman, draw letters on a screen, and check whether or not a
+                        number is a
+                        prime, to
+                        name a few.
+                    </p>
+                    <h2 id="Point2" class="display-5">What do I Bring to the Table?</h2>
+                    <p>I am excited by the program offered by [redacted] because it allows me the opportunity to grow
+                        upon what I have
+                        already learned, gain knowledge and experience, and work with other students who have similar
+                        interests.
+                        I am a hard worker who is dedicated to achieving my goals, and I am not afraid to take on
+                        challenges and
+                        learn
+                        from
+                        my mistakes. I also work well with others in achieving a common goal. These qualities will help
+                        me
+                        excel
+                        in
+                        the program, where I will have to use critical thinking and collaborate with others to solve
+                        complex
+                        problems.
+                        These problems will force me to exercise my brain and work together with others.
+                        This is beneficial because I learn teamwork and communication skills, and grow my knowledge in
+                        computer
+                        science.
+
+                    </p>
+                    <h2 id="Point3" class="display-5">Why am I Interested in Computer Science?</h2>
+                    <p>I am genuinely interested in computer science and its innovation potential.Computer science
+                        constantly
+                        solves
+                        real-world problems and improves people's lives. It has helped increase business efficiency
+                        and the advancement of
+                        medical research. I believe I also can positively contribute to the world using my skill in
+                        computer
+                        science.
+                        I have an academic background that makes me a suitable candidate for the computer science
+                        program. I excel in math and science,
+                        which are foundational skills for computer science. I believe that my aptitude in these subjects
+                        along
+                        with
+                        my determination will
+                        enable me to succeed in this computer science program.
+                    </p>
+                    <h2 id="Point4" class="display-5">Why is Computer Science Important to Me?</h2>
+                    <p>Computer science is also useful in many non-technology fields of work, such as finance,
+                        healthcare,
+                        and
+                        education.
+                        Joining the computer science program can help me realize the options for my career, and
+                        positively
+                        contribute to
+                        the
+                        world.
+                    </p>
+                    <h2 id="Summary" class="display-5">What Exactly am I Trying to Say?</h2>
+                    <p>In conclusion, I believe I should be allowed in the computer science program.
+                        My academic background, genuine interest,
+                        experience, and personal motivation make me a strong candidate for this program.
+                        I am excited to have this opportunity to learn and grow in a computer science program, and I am
+                        confident I
+                        can make a positive impact on the program and the students in it.
+                    </p>
+
+                    <p>
+                        <a id="Extras" href="Home.html">
+                            Return Home?
+                        </a>
+                    </p>
+
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+
+</html>
