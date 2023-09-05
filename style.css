@@ -6,6 +6,32 @@ html {
     caret-color: transparent;
 }
 
+/* Styling the scrollbar track */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* Styling the scrollbar thumb */
+::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 5px;
+}
+
+/* Styling the scrollbar thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+/* Styling the scrollbar track on the scrollbar thumb's track */
+::-webkit-scrollbar-track {
+    background-color: #333;
+}
+
+/* Styling the scrollbar track on the scrollbar thumb's track when scrollbar thumb is being hovered */
+::-webkit-scrollbar-track:hover {
+    background-color: #222;
+}
+
 body {
     height: 100vh;
     background-color: black;
@@ -199,6 +225,7 @@ img {
 .light-mode {
     background-color: #fee5c0;
     color: black;
+
 }
 
 ul {

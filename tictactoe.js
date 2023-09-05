@@ -1,3 +1,4 @@
+const board = document.getElementById("board")
 let gameCells = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 const classX = "x"
 const classO = "o"
@@ -6,7 +7,7 @@ const computerCell = document.getElementById(cellChosen);
 let userToken = "";
 let computerToken = "";
 const tokens = ["x", "o"];
-const gridItems = document.querySelectorAll("cell");
+const gridItems = document.querySelectorAll(".cell");
 let result = "";
 let conditionArr
 let gameTable = [
@@ -23,6 +24,13 @@ let gameTable = [
 const output = document.getElementById("output")
 let getEmptyCells = gameTable.filter(row => row.state == "unused")
 initializeGame();
+function cellCreator() {
+    for (let i = 0; i < gameTable.length; i++) {
+        const cellDiv = document.createElement("div");
+        cellDiv.className = "cell"
+        board.appendChild(cellDiv)
+    }
+}
 function tokenPicker() {
     userToken = tokens[Math.floor(Math.random() * tokens.length)]
     computerToken = userToken === "x" ? "o" : "x"
@@ -68,8 +76,10 @@ function handleUserClick(e) {
 
 function initializeGame() {
     tokenPicker();
+    cellCreator();
     for (let i = 0; i < gridItems.length; i++) {
         gridItems[i].addEventListener("click", handleUserClick, { once: true });
+        console.log(`adding E.L to item ${i}`)
     }
 };
 function getCell(x, y) {
@@ -84,6 +94,8 @@ function getUsedCells() {
     })
     return x;
 };
+//returns true when the selected cell is unused
+//returns false if the selected cell is used or doesn't exist
 function clickCell(cellId, token) {
     const selectedCell = gameTable.find(cell => cell.id === cellId);
     if (!selectedCell) {

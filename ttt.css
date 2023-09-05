@@ -14,6 +14,10 @@ body {
     background-color: black;
 }
 
+.navbar {
+    width: 100vw;
+}
+
 .board {
     width: 100vw;
     height: 100vh;
