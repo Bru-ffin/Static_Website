@@ -13,5 +13,6 @@ window.addEventListener("DOMContentLoaded", () => {
         updateNavbarWidth();
     }
     updateNavbarWidth();
+
     window.addEventListener("resize", updateNavbarWidth);
 })

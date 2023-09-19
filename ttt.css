@@ -4,6 +4,32 @@
     box-sizing: border-box;
 }
 
+/* Styling the scrollbar track */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+/* Styling the scrollbar thumb */
+::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 5px;
+}
+
+/* Styling the scrollbar thumb on hover */
+::-webkit-scrollbar-thumb:hover {
+    background-color: #555;
+}
+
+/* Styling the scrollbar track on the scrollbar thumb's track */
+::-webkit-scrollbar-track {
+    background-color: #333;
+}
+
+/* Styling the scrollbar track on the scrollbar thumb's track when scrollbar thumb is being hovered */
+::-webkit-scrollbar-track:hover {
+    background-color: #222;
+}
+
 :root {
     --cell-size: 100px;
     --mark-size: calc(var(--cell-size) * .9);
@@ -16,6 +42,10 @@ body {
 
 .navbar {
     width: 100vw;
+}
+
+.scoreboard {
+    color: whitesmoke
 }
 
 .board {
@@ -32,7 +62,6 @@ body {
 .cell {
     width: var(--cell-size);
     height: var(--cell-size);
-    background-color: black;
     border: 1px solid whitesmoke;
     display: flex;
     justify-content: center;
@@ -62,7 +91,7 @@ body {
 }
 
 .cell.x,
-.cell.circle {
+.cell.o {
     cursor: not-allowed;
 }
 
@@ -71,24 +100,21 @@ body {
     background-color: lightgreen;
 }
 
-.cell.circle::before,
-.cell.circle::after {
+.cell.o::before,
+.cell.o::after {
     background-color: mediumpurple;
 }
 
-.board.x .cell:not(.x):not(.circle):hover::before,
-.board.x .cell:not(.x):not(.circle):hover::after {
-    background-color: rgb(195, 235, 195);
-}
-
-.board.circle .cell:not(.x):not(.circle):hover::before {
-    background-color: rgb(196, 186, 218);
+.board.x .cell:not(.x):not(.o):hover::before,
+.board.x .cell:not(.x):not(.o):hover::after,
+.board.o .cell:not(.x):not(.o):hover::before {
+    background-color: lightgrey;
 }
 
 .cell.x::before,
 .cell.x::after,
-.board.x .cell:not(.x):not(.circle):hover::before,
-.board.x .cell:not(.x):not(.circle):hover::after {
+.board.x .cell:not(.x):not(.o):hover::before,
+.board.x .cell:not(.x):not(.o):hover::after {
     content: '';
     position: absolute;
     width: calc(var(--mark-size) * .15);
@@ -96,35 +122,35 @@ body {
 }
 
 .cell.x::before,
-.board.x .cell:not(.x):not(.circle):hover::before {
+.board.x .cell:not(.x):not(.o):hover::before {
     transform: rotate(45deg);
 }
 
 .cell.x::after,
-.board.x .cell:not(.x):not(.circle):hover::after {
+.board.x .cell:not(.x):not(.o):hover::after {
     transform: rotate(-45deg);
 }
 
-.cell.circle::before,
-.cell.circle::after,
-.board.circle .cell:not(.x):not(.circle):hover::before,
-.board.circle .cell:not(.x):not(.circle):hover::after {
-    content: "";
+.cell.o::before,
+.cell.o::after,
+.board.o .cell:not(.x):not(.o):hover::before,
+.board.o .cell:not(.x):not(.o):hover::after {
+    content: '';
     position: absolute;
     border-radius: 50%;
 }
 
-.cell.circle::before,
-.board.circle .cell:not(.x):not(.circle):hover::before {
+.cell.o::before,
+.board.o .cell:not(.x):not(.o):hover::before {
     width: var(--mark-size);
     height: var(--mark-size);
 }
 
-.cell.circle::after,
-.board.circle .cell:not(.x):not(.circle):hover::after {
-    width: calc(var(--mark-size)*.7);
-    height: calc(var(--mark-size)*.7);
-    background-color: whitesmoke;
+.cell.o::after,
+.board.o .cell:not(.x):not(.o):hover::after {
+    width: calc(var(--mark-size) * .7);
+    height: calc(var(--mark-size) * .7);
+    background-color: black;
 }
 
 .status {

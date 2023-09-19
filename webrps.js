@@ -43,17 +43,19 @@ function rps(userChoice) {
     let gameResult = ""
     let gameChoices = ["rock", "paper", "scissors"]
     computerChose = gameChoices[Math.floor(Math.random() * gameChoices.length)]
-    if (computerChose === "rock") {
-        comRocks++
-        document.getElementById("comRocks").innerHTML = comRocks
-    }
-    if (computerChose === "paper") {
-        comPapers++
-        document.getElementById("comPapers").innerHTML = comPapers
-    }
-    if (computerChose === "scissors") {
-        comScissors++
-        document.getElementById("comScissors").innerHTML = comScissors
+    switch (computerChose) {
+        case "rock":
+            comRocks++;
+            document.getElementById("comRocks").innerHTML = comRocks;
+            break;
+        case "paper":
+            comPapers++;
+            document.getElementById("comPapers").innerHTML = comPapers;
+            break;
+        case "scissors":
+            comScissors++;
+            document.getElementById("comScissors").innerHTML = comScissors;
+            break;
     }
     sendOutput = document.getElementById("output")
     const comMessage = `The Computer chose ${computerChose}`
@@ -111,9 +113,7 @@ function rpsStats(result) {
         wlr = Math.round((wlRatio + Number.EPSILON) * 100) / 100
         setCookie("wlr", wlr, 1);
     }
-    //console.log(`Setting WLR to ${wlr}...`)
 };
-//THE ISSUE IS IN SET OR GET COOKIE! (only affects wlr)
 function setCookie(name, value, daysToLive) {
     const date = new Date();
     date.setTime(date.getTime() + (daysToLive * 24 * 60 * 1000))

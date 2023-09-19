@@ -54,18 +54,19 @@ function selectOption(option) {
 };
 //Automatic Chess.com rating updater
 function setBestRating() {
-    const req = new XMLHttpRequest();
-    req.onload = function () {
-        console.log("Success!")
-        const data = JSON.parse(this.responseText)
-        // console.log(data.chess_blitz.best.rating)
-        document.getElementById("bestBlitz").innerHTML = data.chess_blitz.best.rating
-        document.getElementById("bestRapid").innerHTML = data.chess_rapid.best.rating
-    }
-    req.onerror = function () {
-        console.log("Error!")
-        console.log(this)
-    }
-    req.open("GET", "https://api.chess.com/pub/player/bruffin/stats");
-    req.send();
+    fetch("https://api.chess.com/pub/player/bruffin/stats")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("im not ok");
+            }
+            return response.json();
+        })
+        .then(data => {
+            console.log("success!");
+            document.getElementById("bestBlitz").innerHTML = data.chess_blitz.best.rating;
+            document.getElementById("bestRapid").innerHTML = data.chess_rapid.best.rating;
+        })
+        .catch(error => {
+            console.error("Error: ", error)
+        })
 };
