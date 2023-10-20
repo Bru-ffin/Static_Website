@@ -45,6 +45,9 @@ body {
 }
 
 .scoreboard {
+    border-right-style: dotted;
+    border-bottom-style: dotted;
+    border-color: whitesmoke;
     color: whitesmoke
 }
 

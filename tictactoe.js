@@ -1,6 +1,8 @@
 const board = document.getElementById("board");
 const gameStatus = document.getElementById("status")
 const gameStatusText = document.querySelector('[data-status-text]');
+let userWins = document.getElementById("userWins").innerHTML;
+let cpuWins = document.getElementById("cpuWins").innerHTML;
 //this reset button is temporary
 const restartButton = document.getElementById("restartButton");
 restartButton.addEventListener("click", resetGame);
@@ -284,30 +286,21 @@ function resetGame() {
             gridItems[i].classList.remove(userToken, computerToken);
         }
         gridItems[i].innerHTML = "";
+
     }
+    addCellClicker();
     gameStatus.classList.remove("show");
 }
 function removeCellClicker() {
     const gridItems = document.querySelector(".cell");
     for (let i = 0; i < gridItems.length; i++) {
-        if (parseInt(gridItems[i].id) === getEmptyCells[i].id) {
-            gridItems[i].removeEventListener("click", handleUserClick);
-            console.log("HI")
-        }
-        else {
-            console.log("they're not equal. (removeCellClicker)");
-        }
+        gridItems[i].removeEventListener("click", handleUserClick);
     }
 };
 function addCellClicker() {
     const gridItems = document.querySelector(".cell");
     for (let i = 0; i < gridItems.length; i++) {
-        if (parseInt(gridItems[i].id) === getEmptyCells[i].id) {
-            gridItems[i].addEventListener("click", handleUserClick, { once: true });
-        }
-        else {
-            console.log("they're not equal. (addCellClicker)");
-        }
+        gridItems[i].addEventListener("click", handleUserClick, { once: true });
     }
 };
 function setCookie(name, value, daysToLive) {

@@ -111,6 +111,9 @@ function rpsStats(result) {
         setCookie("losses", totalLosses, 1);
         setCookie("draws", totalDraws, 1);
         wlr = Math.round((wlRatio + Number.EPSILON) * 100) / 100
+        if (wlr < 1) {
+            document.getElementById("wlr").style.color = ""
+        }
         setCookie("wlr", wlr, 1);
     }
 };
@@ -138,21 +141,21 @@ function getCookie(name) {
     return null;
 };
 function intializeStats() {
-    wins = getCookie("wins")
-    document.getElementById("totalWins").innerHTML = wins
-    losses = getCookie("losses")
-    document.getElementById("totalLosses").innerHTML = losses
-    draws = getCookie("draws")
-    document.getElementById("totalDraws").innerHTML = draws
-    wlr = getCookie("wlr")
+    wins = getCookie("wins");
+    document.getElementById("totalWins").innerHTML = wins;
+    losses = getCookie("losses");
+    document.getElementById("totalLosses").innerHTML = losses;
+    draws = getCookie("draws");
+    document.getElementById("totalDraws").innerHTML = draws;
+    wlr = getCookie("wlr");
     if (wlr !== null) {
         wlr = Math.round((wlr + Number.EPSILON) * 100) / 100;
     }
     else {
         wlr = "N/A"
     }
-    document.getElementById("wlr").innerHTML = wlr
+    document.getElementById("wlr").innerHTML = wlr;
     //(`Got wlr value here ${wlr} from cookie`)
-    document.getElementById("wlr").innerHTML = wlr
+    document.getElementById("wlr").innerHTML = wlr;
     //console.log(wlr)
 };
