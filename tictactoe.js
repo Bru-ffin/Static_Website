@@ -1,8 +1,9 @@
 const board = document.getElementById("board");
 const gameStatus = document.getElementById("status")
 const gameStatusText = document.querySelector('[data-status-text]');
-let userWins = document.getElementById("userWins").innerHTML;
-let cpuWins = document.getElementById("cpuWins").innerHTML;
+let userWins = 0;
+let cpuWins = 0;
+let wlr = 0;
 //this reset button is temporary
 const restartButton = document.getElementById("restartButton");
 restartButton.addEventListener("click", resetGame);
@@ -27,7 +28,6 @@ let gameTable = [
     { x: 2, y: 1, state: "unused", value: null, id: 7 },
     { x: 2, y: 2, state: "unused", value: null, id: 8 }
 ];
-let getEmptyCells = gameTable.filter(row => row.state == "unused");
 initializeGame();
 function cellCreator() {
     for (let i = 0; i < gameTable.length; i++) {
@@ -48,13 +48,14 @@ function handleUserClick(e) {
     //removeCellClicker();
     const cell = e.target;
     e.preventDefault();
-    if (clickCell(cell.id, userToken)) {
-        cell.classList.add(userToken);
-        cell.innerHTML = userToken;
-    }
-    else {
+    if (!clickCell(cell.id, userToken)) {
         return;
     }
+    cell.classList.add(userToken);
+    cell.innerHTML = userToken;
+    // cell.removeEventListener("click", handleUserClick);
+    //checking if the game is over
+    // if the game is over call function value for win loss or draw
     conditionArr = checkCondition();
     if (conditionArr == false) {
         if (getEmptyCells.length === 0) {
@@ -83,6 +84,21 @@ function initializeGame() {
     tokenPicker();
     cellCreator();
     cellEventAdder();
+    const savedUserWins = getCookie("userWins");
+    const savedCpuWins = getCookie("cpuWins");
+    const savedWlr = getCookie("wlr")
+    if (savedUserWins !== null) {
+        userWins = savedUserWins;
+        document.getElementById("userWins").innerHTML = userWins;
+    }
+    if (savedCpuWins !== null) {
+        cpuWins = savedCpuWins;
+        document.getElementById("cpuWins").innerHTML = cpuWins;
+    }
+    if (savedWlr !== null) {
+        wlr = savedWlr;
+        document.getElementById("wlr").innerHTML = wlr;
+    }
 };
 function getCell(x, y) {
     const cell = gameTable.filter(row => {
@@ -143,6 +159,7 @@ async function computerMove() {
                     if (Array.isArray(conditionArr)) {
                         switch (conditionArr[0].value) {
                             case userToken:
+                                console.log("calling gameOver line 157");
                                 gameOver("win");
                                 break;
                             case computerToken:
@@ -170,7 +187,8 @@ function checkSame(arr) {
         if ((arr[0].value == arr[1].value && arr[1].value == arr[2].value) && (arr[0].state == "used" && arr[1].state == "used" && arr[2].state == "used")) {
             //console.log("inside CheckSame If")
             if (arr[0].value === userToken) {
-                gameOver("win");
+                // console.log("calling gameOver line 185");
+                // gameOver("win");
                 // console.log("Win inside CheckSame")
                 return true
             }
@@ -220,10 +238,10 @@ function getDiaUp() {
     return result;
 };
 function getAllPaths() {
-    let arr = []
+    let arr = [];
     for (let i = 0; i <= 2; i++) {
         arr.push(getRow(i));
-        arr.push(getColumn(i))
+        arr.push(getColumn(i));
     }
     arr.push(getDiaDown());
     arr.push(getDiaUp());
@@ -248,10 +266,22 @@ function gameOver(gameResult) {
     switch (gameResult.trim()) {
         case "win":
             gameStatusText.innerText = "Congratulations! You Won!";
+            userWins++;
+            wlr = Math.round(((userWins / cpuWins) + Number.EPSILON) * 100) / 100;
+            setCookie("wlr", wlr, 1);
+            setCookie("userWins", userWins, 1);
+            document.getElementById("userWins").innerHTML = userWins;
+            document.getElementById("wlr").innerHTML = wlr;
             gameStatus.classList.add("show");
             break;
         case "loss":
             gameStatusText.innerText = "Aw, Better Luck Next Time!";
+            cpuWins++;
+            wlr = Math.round(((userWins / cpuWins) + Number.EPSILON) * 100) / 100;
+            setCookie("wlr", wlr, 1);
+            setCookie("cpuWins", cpuWins, 1);
+            document.getElementById("cpuWins").innerHTML = cpuWins;
+            document.getElementById("wlr").innerHTML = wlr;
             gameStatus.classList.add("show");
             break;
         case "draw":
@@ -292,13 +322,13 @@ function resetGame() {
     gameStatus.classList.remove("show");
 }
 function removeCellClicker() {
-    const gridItems = document.querySelector(".cell");
+    const gridItems = document.querySelectorAll(".cell");
     for (let i = 0; i < gridItems.length; i++) {
         gridItems[i].removeEventListener("click", handleUserClick);
     }
 };
 function addCellClicker() {
-    const gridItems = document.querySelector(".cell");
+    const gridItems = document.querySelectorAll(".cell");
     for (let i = 0; i < gridItems.length; i++) {
         gridItems[i].addEventListener("click", handleUserClick, { once: true });
     }
@@ -326,3 +356,42 @@ function getCookie(name) {
     };
     return null;
 };
+function miniMax(state, turn, mode, level) {
+    //state is the current state of the board
+    //state will be like gameTable
+    //turn is the current turn on the board
+    //mode is minimizing or maximizing
+    //computer: minimizing -> -1
+    //user: maximizing -> 1
+    //check if game = over if true: return -1, 0, or 1 depending on result
+    //else: find all possible states for next move and call miniMax with those states
+    //      look at the return values from each instance and see the best move depending on max/min mode
+    //get all possible moves
+    //
+    let possibleMoves = state.filter(row => row.state === "unused");
+    if (possibleMoves.length < 1 || level > 10) {
+        console.log("fin.");
+    }
+    else {
+        possibleMoves.forEach(move => {
+            let newState = copyArray(state);
+            let newLevel = level + 1;
+            newState[move.id].state = "used";
+            newState[move.id].value = turn;
+            console.log(newState);
+            console.log(`going to put ${turn} in cell ${move}. we're at level ${level}.`);
+            if (turn === "x") {
+                miniMax(newState, "o", "min", newLevel);
+                console.log(`changing turn to ${turn}...`)
+            }
+            else {
+                miniMax(newState, "x", "max", newLevel);
+            }
+        })
+    }
+};
+function copyArray(arr) {
+    let arrCopy = [];
+    arrCopy = JSON.parse(JSON.stringify(arr));
+    return arrCopy;
+}
