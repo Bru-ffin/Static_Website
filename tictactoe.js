@@ -40,23 +40,20 @@ function cellCreator() {
 function tokenPicker() {
     userToken = tokens[Math.floor(Math.random() * tokens.length)]
     computerToken = userToken === "x" ? "o" : "x"
-    // console.log(userToken)
-    // console.log(gameTable)
 };
 //handles the user's turn
 function handleUserClick(e) {
     //removeCellClicker();
     const cell = e.target;
     e.preventDefault();
-    if (!clickCell(cell.id, userToken)) {
+    if (!clickCell(gameTable, cell.id, userToken)) {
         return;
     }
     cell.classList.add(userToken);
     cell.innerHTML = userToken;
-    // cell.removeEventListener("click", handleUserClick);
     //checking if the game is over
     // if the game is over call function value for win loss or draw
-    conditionArr = checkCondition();
+    conditionArr = checkCondition(gameTable);
     if (conditionArr == false) {
         if (getEmptyCells.length === 0) {
             gameOver("draw");
@@ -100,30 +97,30 @@ function initializeGame() {
         document.getElementById("wlr").innerHTML = wlr;
     }
 };
-function getCell(x, y) {
-    const cell = gameTable.filter(row => {
-        return row.x === x && row.y === y;
-    })
-    return cell;
-};
-function getUsedCells() {
-    const x = gameTable.filter(row => {
-        return row.state == "used";
-    })
-    return x;
-};
+// function getCell(x, y) {
+//     const cell = gameTable.filter(row => {
+//         return row.x === x && row.y === y;
+//     })
+//     return cell;
+// };
+// function getUsedCells() {
+//     const x = gameTable.filter(row => {
+//         return row.state == "used";
+//     })
+//     return x;
+// };
 //returns true when the selected cell is unused
 //returns false if the selected cell is used or doesn't exist
-function clickCell(cellId, token) {
-    const selectedCell = gameTable.find(cell => cell.id == cellId);
+function clickCell(state, cellId, token) {
+    const selectedCell = state.find(cell => cell.id == cellId);
     switch (true) {
         case !selectedCell:
-            console.log("i couldn't find one ;(");
+            console.error("no cell exists!");
             return false;
         case selectedCell.state === "unused":
             selectedCell.value = token;
             selectedCell.state = "used";
-            getEmptyCells = gameTable.filter(row => row.state === "unused");
+            getEmptyCells = state.filter(row => row.state === "unused");
             return true;
         default:
             return false;
@@ -143,12 +140,12 @@ async function computerMove() {
         //there are cells left
         default:
             const randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)].id;
-            clickCell(randomCell, computerToken);
+            clickCell(gameTable, randomCell, computerToken);
             getEmptyCells = emptyCells;
             const selectedCellElement = document.getElementById(randomCell);
             selectedCellElement.classList.add(computerToken);
             selectedCellElement.innerHTML = computerToken;
-            conditionArr = checkCondition();
+            conditionArr = checkCondition(gameTable);
             switch (conditionArr) {
                 case false:
                     if (emptyCells.length === 0) {
@@ -213,48 +210,48 @@ function getColumn(column) {
     })
     return result;
 };
-function getRow(row) {
+function getRow(row, state) {
     //takes in row: 0, 1, or 2
     //returns values of said row
-    const result = gameTable.filter(cell => {
+    const result = state.filter(cell => {
         return cell.y === row;
     })
     return result;
 };
-function getDiaDown() {
+function getDiaDown(state) {
     //takes in downward diagonal. no need for a parameter to be passed.
     //returns values of the diagonal
-    const result = gameTable.filter(cell => {
+    const result = state.filter(cell => {
         return cell.x == cell.y;
     })
     return result;
 };
-function getDiaUp() {
+function getDiaUp(state) {
     //takes in upward diagonal. no need for a parameter to be passed.
     //returns values of the diagonal
-    const result = gameTable.filter(cell => {
+    const result = state.filter(cell => {
         return cell.y === -cell.x + 2
     })
     return result;
 };
-function getAllPaths() {
+function getAllPaths(state) {
     let arr = [];
     for (let i = 0; i <= 2; i++) {
-        arr.push(getRow(i));
-        arr.push(getColumn(i));
+        arr.push(getRow(i, state));
+        arr.push(getColumn(i, state));
     }
-    arr.push(getDiaDown());
-    arr.push(getDiaUp());
+    arr.push(getDiaDown(state));
+    arr.push(getDiaUp(state));
     return arr;
 };
-function checkCondition() {
+function checkCondition(state) {
     //will return if the game is finished
     //return false no win
     //else: return winning array element
     //win condition: 3 tokens in a row, column, or diagonal.
     //check all same
     //if true: return winning array element
-    const paths = getAllPaths();
+    const paths = getAllPaths(state);
     for (let i = 0; i < paths.length; i++) {
         if (checkSame(paths[i])) {
             return paths[i];
@@ -361,33 +358,75 @@ function miniMax(state, turn, mode, level) {
     //state will be like gameTable
     //turn is the current turn on the board
     //mode is minimizing or maximizing
-    //computer: minimizing -> -1
-    //user: maximizing -> 1
+    //x: maximizing -> 1
+    //o: minimizing -> -1
     //check if game = over if true: return -1, 0, or 1 depending on result
     //else: find all possible states for next move and call miniMax with those states
     //      look at the return values from each instance and see the best move depending on max/min mode
     //get all possible moves
     //
+    let ret = { BestMove: "", eval: 0, Turn: turn };
+    let result = checkCondition(state);
+    if (result) {
+        if (result[0].value == "x") {
+            console.log(`x won`)
+            ret.eval = 1;
+        }
+        else {
+            //not checking condition cuz checkCondition doesn't deal with draws must be win/loss
+            console.log(`o won`);
+            ret.eval = -1;
+        }
+        return ret;
+    }
     let possibleMoves = state.filter(row => row.state === "unused");
     if (possibleMoves.length < 1 || level > 10) {
         console.log("fin.");
+        return ret;
     }
     else {
+        let bestMove = "";
+        let bestMoveEval;
+        if (turn === "x") {
+            bestMoveEval = -2;
+        }
+        else {
+            bestMoveEval = 2;
+        }
+        let newLevel = level + 1;
         possibleMoves.forEach(move => {
             let newState = copyArray(state);
-            let newLevel = level + 1;
             newState[move.id].state = "used";
             newState[move.id].value = turn;
-            console.log(newState);
-            console.log(`going to put ${turn} in cell ${move}. we're at level ${level}.`);
+            let currentMove = move.id;
+            // // console.log(newState);
+            // console.log(`going to put ${turn} in cell ${move}. we're at level ${level}.`);
             if (turn === "x") {
-                miniMax(newState, "o", "min", newLevel);
-                console.log(`changing turn to ${turn}...`)
+                //minimizing
+                let moveEval = miniMax(newState, "o", "min", newLevel);
+                if (moveEval > bestMoveEval) {
+                    bestMoveEval = moveEval;
+                    bestMove = currentMove;
+                    console.log(newState);
+                    // return ret
+                }
+                // console.log(`changing turn to ${turn}...`);
             }
             else {
-                miniMax(newState, "x", "max", newLevel);
+                //maximizing
+                let moveEval = miniMax(newState, "x", "max", newLevel);
+                if (moveEval < bestMoveEval) {
+                    bestMoveEval = moveEval;
+                    bestMove = currentMove;
+                    console.log(newState);
+                }
             }
+
         })
+        ret.BestMove = bestMove;
+        ret.eval = bestMoveEval;
+        console.log(`Best Move for ${turn} is ${ret}.`)
+        return ret;
     }
 };
 function copyArray(arr) {
