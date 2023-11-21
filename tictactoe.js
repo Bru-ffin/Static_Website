@@ -29,8 +29,8 @@ let gameTable = [
     { x: 2, y: 2, state: "unused", value: null, id: 8 }
 ];
 initializeGame();
-function cellCreator() {
-    for (let i = 0; i < gameTable.length; i++) {
+function cellCreator(table) {
+    for (let i = 0; i < table.length; i++) {
         const cellDiv = document.createElement("div");
         cellDiv.id = i.toString();
         cellDiv.className = "cell";
@@ -79,7 +79,7 @@ function handleUserClick(e) {
 
 function initializeGame() {
     tokenPicker();
-    cellCreator();
+    cellCreator(gameTable);
     cellEventAdder();
     const savedUserWins = getCookie("userWins");
     const savedCpuWins = getCookie("cpuWins");
@@ -139,10 +139,20 @@ async function computerMove() {
             return;
         //there are cells left
         default:
-            const randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)].id;
-            clickCell(gameTable, randomCell, computerToken);
-            getEmptyCells = emptyCells;
-            const selectedCellElement = document.getElementById(randomCell);
+            // const randomCell = emptyCells[Math.floor(Math.random() * emptyCells.length)].id;
+            // clickCell(gameTable, randomCell, computerToken);
+            // getEmptyCells = emptyCells;
+            // const selectedCellElement = document.getElementById(randomCell);
+            // selectedCellElement.classList.add(computerToken);
+            // selectedCellElement.innerHTML = computerToken;
+            //randomized computer moves! ^
+
+
+            //best computer moves possible
+            let cMode = (computerToken === "x") ? "max" : "min";
+            let cMove = miniMax(gameTable, computerToken, cMode, 0)
+            clickCell(gameTable, cMove.BestMove, computerToken);
+            const selectedCellElement = document.getElementById(cMove.BestMove);
             selectedCellElement.classList.add(computerToken);
             selectedCellElement.innerHTML = computerToken;
             conditionArr = checkCondition(gameTable);
@@ -163,49 +173,33 @@ async function computerMove() {
                                 gameOver("loss");
                                 break;
                             default:
-                                //addCellClicker();
                                 break;
                         }
                     }
             }
     }
-    await new Promise(resolve => setTimeout(resolve, 1000));
 }
 function checkSame(arr) {
     //takes in input of row
     //checks if all elements have the value of used
-    //all tokens are the same
+    //if all tokens are the same: return true
+    //else: return false
     if (arr.length !== 3) {
-        //console.log("Something is wrong")
         throw console.error("Must have 3 elements!");
     }
     else {
-        //if ((arr[0].state == "used") && (arr[0].value !== null) && (arr[0].value == arr[1].value) && (arr[1].value == arr[2].value)) {
         if ((arr[0].value == arr[1].value && arr[1].value == arr[2].value) && (arr[0].state == "used" && arr[1].state == "used" && arr[2].state == "used")) {
-            //console.log("inside CheckSame If")
-            if (arr[0].value === userToken) {
-                // console.log("calling gameOver line 185");
-                // gameOver("win");
-                // console.log("Win inside CheckSame")
-                return true
-            }
-            else {
-                // console.log("Lose inside CheckSame")
-                gameOver("loss");
-            }
-            return;
+            return true;
         }
         else {
-            //console.log("in Else of main condition")
-            //console.log(`${arr[0].state} ${arr[1].state} ${arr[2].state}  && ${arr[0].value} ${arr[1].value} ${arr[2].value})`)
             return false
         }
     }
 };
-function getColumn(column) {
+function getColumn(column, state) {
     //takes in the column: 0, 1, or 2
     //return values of said column
-    const result = gameTable.filter(cell => {
+    const result = state.filter(cell => {
         return cell.x == column;
     })
     return result;
@@ -367,6 +361,7 @@ function miniMax(state, turn, mode, level) {
     //
     let ret = { BestMove: "", eval: 0, Turn: turn };
     let result = checkCondition(state);
+    //checks hypothetical winner
     if (result) {
         if (result[0].value == "x") {
             console.log(`x won`)
@@ -379,6 +374,7 @@ function miniMax(state, turn, mode, level) {
         }
         return ret;
     }
+    //array of unused cells
     let possibleMoves = state.filter(row => row.state === "unused");
     if (possibleMoves.length < 1 || level > 10) {
         console.log("fin.");
@@ -394,18 +390,23 @@ function miniMax(state, turn, mode, level) {
             bestMoveEval = 2;
         }
         let newLevel = level + 1;
+        //move will be each unused cell
+        //checks the possible moves for each possible move
         possibleMoves.forEach(move => {
-            let newState = copyArray(state);
-            newState[move.id].state = "used";
-            newState[move.id].value = turn;
             let currentMove = move.id;
+            let newState = copyArray(state);
+            newState[currentMove].state = "used";
+            newState[currentMove].value = turn;
             // // console.log(newState);
-            // console.log(`going to put ${turn} in cell ${move}. we're at level ${level}.`);
+            console.log(`going to put ${turn} in cell ${currentMove}. we're at level ${level}.`);
             if (turn === "x") {
                 //minimizing
+                //moveEval = ret, properties: BestMove, eval, & Turn.
+                //moveEval's properties must be accessed when attempting to use moveEval
                 let moveEval = miniMax(newState, "o", "min", newLevel);
-                if (moveEval > bestMoveEval) {
-                    bestMoveEval = moveEval;
+                console.log(`Move Eval: ${moveEval.eval}`);
+                if (moveEval.eval > bestMoveEval) {
+                    bestMoveEval = moveEval.eval;
                     bestMove = currentMove;
                     console.log(newState);
                     // return ret
@@ -415,8 +416,8 @@ function miniMax(state, turn, mode, level) {
             else {
                 //maximizing
                 let moveEval = miniMax(newState, "x", "max", newLevel);
-                if (moveEval < bestMoveEval) {
-                    bestMoveEval = moveEval;
+                if (moveEval.eval < bestMoveEval) {
+                    bestMoveEval = moveEval.eval;
                     bestMove = currentMove;
                     console.log(newState);
                 }
@@ -425,7 +426,7 @@ function miniMax(state, turn, mode, level) {
         })
         ret.BestMove = bestMove;
         ret.eval = bestMoveEval;
-        console.log(`Best Move for ${turn} is ${ret}.`)
+        console.log(`Best Move for ${turn} is ${ret.BestMove}.`)
         return ret;
     }
 };

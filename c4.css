@@ -1,0 +1,51 @@
+:root {
+    --cell-size: 100px;
+    --mark-size: calc(var(--cell-size) * .9);
+    --margin-size: 5px;
+}
+
+body {
+    background-color: black;
+    margin: 0;
+}
+
+.board-holder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 90vh;
+}
+
+.board {
+    width: 700px;
+    height: 600px;
+    background-color: blue;
+    border-left: 5px solid darkblue;
+    border-right: 5px solid rgb(0, 85, 255);
+    border-top: 5px solid rgb(0, 85, 255);
+    border-bottom: 5px solid darkblue;
+    box-shadow: -5px 5px 20px 0px darkblue, 5px -5px 20px 0px rgb(0, 85, 255);
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-content: center;
+    justify-items: center;
+    align-items: center;
+    grid-template-columns: repeat(7, auto)
+}
+
+.cell {
+    background-color: black;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    border: 3px solid darkblue;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+    margin: 3px;
+    font-size: small;
+}
