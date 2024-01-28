@@ -58,6 +58,10 @@ body {
     background-color: yellow;
 }
 
-.highlighted {
-    background-color: rgba(255, 255, 255, 0.636);
+.highlighted1 {
+    background-color: rgba(213, 14, 14, 0.513);
+}
+
+.highlighted2 {
+    background-color: rgba(213, 203, 14, 0.513);
 }

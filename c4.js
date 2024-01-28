@@ -1,7 +1,17 @@
+/*2 player Version:
+win condition calculator (in server not browser; the browser will receive commands from the server through AJAX)
+Server that knows the state
+session information
+ensure fair play
+link generator to allow the invitation of user to another user's session
+P1 joins the game(Game page is loaded)->Check if the user has c4 Cookie. If not, tell server they don't. server to generate a new GUID and set cookie for user.
+P1->Starts new C4 Game-> Generate new GameID
+*/
 const board = document.getElementById("board");
 const beep = new Audio("beep2.mp3");
 let gameTable = tableMaker(6, 7,);
 const tokens = ["red", "yellow"];
+let currentToken = tokens[0];
 cellCreator(gameTable);
 cellEventAdder();
 function tableMaker(rows, columns,) {
@@ -56,12 +66,19 @@ function cellFinder(column) {
 }
 function columnStyler(arr) {
     arr.forEach(cell => {
-        document.getElementById(cell.id).classList.add("highlighted");
+        if (currentToken == tokens[0]) {
+            document.getElementById(cell.id).classList.add("highlighted1");
+        }
+        else {
+            document.getElementById(cell.id).classList.add("highlighted2");
+        }
+
     })
 }
 function columnDeStyler(arr) {
     arr.forEach(cell => {
-        document.getElementById(cell.id).classList.remove("highlighted");
+        document.getElementById(cell.id).classList.remove("highlighted1");
+        document.getElementById(cell.id).classList.remove("highlighted2");
     })
 }
 // function clickCell(state, cellId, token) {
@@ -82,7 +99,7 @@ function columnDeStyler(arr) {
 function mouseHover(e) {
     let column = columnFinder(parseInt(e.target.id), gameTable);
     columnStyler(column);
-    beep.play()
+    //beep.play()
 }
 function mouseLeaver(e) {
     let column = columnFinder(parseInt(e.target.id), gameTable);
@@ -90,7 +107,13 @@ function mouseLeaver(e) {
 }
 function cellClick(e) {
     let column = columnFinder(parseInt(e.target.id), gameTable);
-    insertToken(column, tokens[0], gameTable)
+    insertToken(column, currentToken, gameTable)
+    if (currentToken == tokens[0]) {
+        currentToken = tokens[1];
+    }
+    else {
+        currentToken = tokens[0];
+    }
 }
 function insertToken(column, token, table) {
     let cell = cellFinder(column)
