@@ -12,6 +12,7 @@ const beep = new Audio("beep2.mp3");
 let gameTable = tableMaker(6, 7,);
 const tokens = ["red", "yellow"];
 let currentToken = tokens[0];
+const TTL = { red: "A", yellow: "B" }
 cellCreator(gameTable);
 cellEventAdder();
 function tableMaker(rows, columns,) {
@@ -30,7 +31,10 @@ function cellCreator(table) {
         const cellDiv = document.createElement("div");
         cellDiv.id = table[i - 1].id.toString();
         cellDiv.className = "cell";
-        cellDiv.innerHTML = `${table[i - 1].x}, ${table[i - 1].y} `
+        // cellDiv.innerHTML = `${table[i - 1].x}, ${table[i - 1].y} `
+        cellDiv.innerHTML = `${table[i - 1].id} `
+        let idex = table[i - 1].id;
+        console.log(table[idex].value)
         board.appendChild(cellDiv);
     }
 }
@@ -119,7 +123,10 @@ function insertToken(column, token, table) {
     let cell = cellFinder(column)
     if (cell != null) {
         document.getElementById(cell.id).classList.add(token);
+        // console.log(cell.id);
         table.find(cellElement => { return cellElement.id === cell.id }).state = "used"
+        table.find(cellElement => { return cellElement.id === cell.id }).value = token
+        updateFEN(gameTable);
     }
 }
 function cellEventAdder() {
@@ -128,6 +135,35 @@ function cellEventAdder() {
         gridItems[i].addEventListener("mouseover", mouseHover);
         gridItems[i].addEventListener("mouseout", mouseLeaver);
         gridItems[i].addEventListener("click", cellClick);
+    }
+}
+function updateFEN(game) {
+    let fen = [];
+    for (let y = 5; y >= 0; y--) {
+        let blanks = 0;
+        // for (let x = )
+        // console.log(y * 7)
+        let firstEle = y * 7;
+        for (let x = 0; x < 7; x++) {
+            let index = firstEle + x;
+            console.log(x);
+            // console.log(game[index]);
+            if (game[index].value === null) {
+                blanks++;
+            }
+            else {
+                // console.log(`Currently at ${index}. Value is ${game[index].value}`)
+                if (blanks > 0) {
+                    fen.push(blanks);
+                    blanks = 0;
+                }
+                fen.push(TTL[game[index].value]);
+                console.log(fen);
+            }
+        }
+        if (blanks === 7) {
+            fen.push(blanks);
+        }
     }
 }
 
