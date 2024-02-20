@@ -15,11 +15,14 @@ let currentToken = tokens[0];
 const TTL = { red: "A", yellow: "B" }
 cellCreator(gameTable);
 cellEventAdder();
+//(RESOLVED) tableMaker does not work.. gametables indexes are backwards.
+//gameTable[6] has id: 0 and gameTable[0] has id: 6. 
+//We want the opposite result for both of these instances => gameTable[0] has id: 0 and gameTable[6] has id: 6.
 function tableMaker(rows, columns,) {
     let arr = [];
     let value;
-    for (let i = 0; i < rows; i++) {
-        for (let j = columns - 1; j >= 0; j--) {
+    for (let i = rows - 1; i >= 0; i--) {
+        for (let j = 0; j < columns; j++) {
             value = { x: j, y: i, state: "unused", value: null, id: i * columns + j };
             arr.push(value);
         }
@@ -27,6 +30,17 @@ function tableMaker(rows, columns,) {
     return arr;
 }
 function cellCreator(table) {
+    table.forEach((cell) => {
+        const cellDiv = document.createElement("div");
+        cellDiv.id = cell.id.toString();
+        cellDiv.className = "cell";
+        cellDiv.innerHTML = `${cell.x} ${cell.y} ${cell.id} `
+        let idex = cell.id;
+        //console.log(table[idex].value)
+        board.appendChild(cellDiv);
+    })
+}
+function cellCreatorOld(table) {
     for (let i = table.length; i > 0; i--) {
         const cellDiv = document.createElement("div");
         cellDiv.id = table[i - 1].id.toString();
@@ -137,33 +151,62 @@ function cellEventAdder() {
         gridItems[i].addEventListener("click", cellClick);
     }
 }
+// function updateFEN(game) {
+//     let fen = [];
+//     for (let y = 5; y >= 0; y--) {
+//         let blanks = 0;
+//         // for (let x = )
+//         // console.log(y * 7)
+//         let firstEle = y * 7;
+//         for (let x = 0; x < 7; x++) {
+//             let index = firstEle + x;
+//             console.log(x);
+//             // console.log(game[index]);
+//             if (game[index].value === null) {
+//                 blanks++;
+//             }
+//             else {
+//                 // console.log(`Currently at ${index}. Value is ${game[index].value}`)
+//                 if (blanks > 0) {
+//                     fen.push(blanks);
+//                     blanks = 0;
+//                 }
+//                 fen.push(TTL[game[index].value]);
+//                 console.log(fen);
+//             }
+//         }
+//         if (blanks === 7) {
+//             fen.push(blanks);
+//         }
+//     }
+// }
 function updateFEN(game) {
-    let fen = [];
-    for (let y = 5; y >= 0; y--) {
+    let fen = '';
+    for (let row = 0; row < 6; row++) {
         let blanks = 0;
-        // for (let x = )
-        // console.log(y * 7)
-        let firstEle = y * 7;
-        for (let x = 0; x < 7; x++) {
-            let index = firstEle + x;
-            console.log(x);
-            // console.log(game[index]);
+        for (let col = 0; col < 7; col++) {
+            const index = row * 7 + col;
+
             if (game[index].value === null) {
                 blanks++;
             }
             else {
-                // console.log(`Currently at ${index}. Value is ${game[index].value}`)
                 if (blanks > 0) {
-                    fen.push(blanks);
+                    fen += blanks;
                     blanks = 0;
                 }
-                fen.push(TTL[game[index].value]);
-                console.log(fen);
+                fen += TTL[game[index].value];
             }
         }
-        if (blanks === 7) {
-            fen.push(blanks);
+        if (blanks > 0) {
+            fen += blanks;
+        }
+        if (row < 5) {
+            fen += '/';
         }
     }
-}
+    fen += ' ' + (currentToken === 'red' ? 'R' : 'Y');
 
+    console.log(fen);
+    return fen;
+}
