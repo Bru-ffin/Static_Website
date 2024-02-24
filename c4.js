@@ -28,7 +28,7 @@ function tableMaker(rows, columns,) {
         }
     }
     return arr;
-}
+};
 function cellCreator(table) {
     table.forEach((cell) => {
         const cellDiv = document.createElement("div");
@@ -39,7 +39,7 @@ function cellCreator(table) {
         //console.log(table[idex].value)
         board.appendChild(cellDiv);
     })
-}
+};
 function cellCreatorOld(table) {
     for (let i = table.length; i > 0; i--) {
         const cellDiv = document.createElement("div");
@@ -51,7 +51,7 @@ function cellCreatorOld(table) {
         console.log(table[idex].value)
         board.appendChild(cellDiv);
     }
-}
+};
 //takes in a cell and finds the other cells in its column
 function columnFinder(cell, table) {
     let element = table.find(cellElement => {
@@ -61,7 +61,7 @@ function columnFinder(cell, table) {
         return tableElement.x === element.x
     });
     return column.sort((a, b) => b.id - a.id);
-}
+};
 function cellFinder(column) {
     let result = "";
     if (column[0].state == "used") {
@@ -81,7 +81,7 @@ function cellFinder(column) {
         })
         return result;
     }
-}
+};
 function columnStyler(arr) {
     arr.forEach(cell => {
         if (currentToken == tokens[0]) {
@@ -92,13 +92,13 @@ function columnStyler(arr) {
         }
 
     })
-}
+};
 function columnDeStyler(arr) {
     arr.forEach(cell => {
         document.getElementById(cell.id).classList.remove("highlighted1");
         document.getElementById(cell.id).classList.remove("highlighted2");
     })
-}
+};
 // function clickCell(state, cellId, token) {
 //     const selectedCell = state.find(cell => cell.id == cellId);
 //     switch (true) {
@@ -118,11 +118,11 @@ function mouseHover(e) {
     let column = columnFinder(parseInt(e.target.id), gameTable);
     columnStyler(column);
     //beep.play()
-}
+};
 function mouseLeaver(e) {
     let column = columnFinder(parseInt(e.target.id), gameTable);
     columnDeStyler(column);
-}
+};
 function cellClick(e) {
     let column = columnFinder(parseInt(e.target.id), gameTable);
     insertToken(column, currentToken, gameTable)
@@ -132,7 +132,7 @@ function cellClick(e) {
     else {
         currentToken = tokens[0];
     }
-}
+};
 function insertToken(column, token, table) {
     let cell = cellFinder(column)
     if (cell != null) {
@@ -142,7 +142,7 @@ function insertToken(column, token, table) {
         table.find(cellElement => { return cellElement.id === cell.id }).value = token
         updateFEN(gameTable);
     }
-}
+};
 function cellEventAdder() {
     const gridItems = document.querySelectorAll(".cell");
     for (let i = 0; i < gridItems.length; i++) {
@@ -150,63 +150,137 @@ function cellEventAdder() {
         gridItems[i].addEventListener("mouseout", mouseLeaver);
         gridItems[i].addEventListener("click", cellClick);
     }
-}
-// function updateFEN(game) {
-//     let fen = [];
-//     for (let y = 5; y >= 0; y--) {
-//         let blanks = 0;
-//         // for (let x = )
-//         // console.log(y * 7)
-//         let firstEle = y * 7;
-//         for (let x = 0; x < 7; x++) {
-//             let index = firstEle + x;
-//             console.log(x);
-//             // console.log(game[index]);
-//             if (game[index].value === null) {
-//                 blanks++;
-//             }
-//             else {
-//                 // console.log(`Currently at ${index}. Value is ${game[index].value}`)
-//                 if (blanks > 0) {
-//                     fen.push(blanks);
-//                     blanks = 0;
-//                 }
-//                 fen.push(TTL[game[index].value]);
-//                 console.log(fen);
-//             }
-//         }
-//         if (blanks === 7) {
-//             fen.push(blanks);
-//         }
-//     }
-// }
+};
 function updateFEN(game) {
-    let fen = '';
-    for (let row = 0; row < 6; row++) {
+    let fen = [];
+    for (let x = 0; x < 6; x++) {
         let blanks = 0;
-        for (let col = 0; col < 7; col++) {
-            const index = row * 7 + col;
-
+        for (let y = 0; y < 7; y++) {
+            const index = x * 7 + y;
+            //case of an empty cell
             if (game[index].value === null) {
                 blanks++;
             }
+            //case of a full cell
             else {
                 if (blanks > 0) {
-                    fen += blanks;
+                    fen.push(blanks);
                     blanks = 0;
                 }
-                fen += TTL[game[index].value];
+                fen.push(TTL[game[index].value]);
             }
         }
+        //measures distance between full cells
         if (blanks > 0) {
-            fen += blanks;
+            fen.push(blanks);
         }
-        if (row < 5) {
-            fen += '/';
+        //indicates the next row
+        if (x < 5) {
+            fen.push("/");
         }
     }
-    fen += ' ' + (currentToken === 'red' ? 'R' : 'Y');
-
-    console.log(fen);
+    //shows the current turn
+    fen.push(currentToken === "red" ? "Y" : "R");
     return fen;
+};
+//pass an FEN that updates the gameTable
+//if a row is blank with just 7, then skip to the next row. otherwise, skip when the slash is reached
+function useFEN(fen, game) {
+    for (item in fen) {
+        for (let x = 0; x < 6; x++) {
+            for (let y = 0; y < 7; y++) {
+                const index = x * 7 + y;
+                if (typeof item === "number") {
+                    y += item
+                }
+                if (item === "A") {
+                    game[index].value = "red";
+                    game[index].stated = "used";
+                }
+                if (item === "B") {
+                    game[index].value = "yellow";
+                    game[index].stated = "used";
+                }
+                if (item === "/") {
+                    break;
+                }
+                else {
+                    throw console.error("Invalid FEN!");
+                }
+            }
+        }
+    }
 }
+//gets rows within the c4 board
+function getRows(row, state) {
+    const result = state.filter((cell) => cell.y == row)
+    return result;
+};
+//gets columns within the c4 board
+function getCols(column, state) {
+    const result = state.filter((cell) => cell.x === column)
+    return result;
+};
+//gets diagonals within the c4 board
+function getDias(state) {
+    const result = state.filter((cell) => {
+        return cell.x === cell.y ||
+            -cell.x + 2 === cell.y ||
+            -cell.x + 3 === cell.y ||
+            -cell.x + 4 === cell.y ||
+            -cell.x + 5 === cell.y ||
+            - cell.x + 6 === cell.y ||
+            -cell.x + 7 === cell.y ||
+            -cell.x + 8 === cell.y ||
+            cell.x === cell.y + 1 ||
+            cell.x === cell.y + 2 ||
+            cell.x === cell.y + 3
+    })
+    return result;
+};
+//check for win condition of the board (diagonal functionality yet to be implemented)
+//win condition: return winning arr
+//r corresponds to the number of consecutive red tokens found within a row, column, or diagonal
+//y is the same but with yellow tokens
+function checkWin(state) {
+    //for loop checking for winning rows
+    for (let row = 0; row < 6; row++) {
+        let subject = getRows(row, state);
+        if (checkFour("red", subject) || checkFour("yellow", subject)) {
+            return subject;
+        }
+    }
+    //for loop checking for winning columns
+    for (let column = 0; column < 7; column++) {
+        let subject = getCols(column, state);
+        if (checkFour("red", subject) || checkFour("yellow", subject)) {
+            return subject;
+        }
+    }
+    //case of no winning row, column, or diagonal
+    return false;
+
+};
+//returns true if four consecutive instances of a specific token
+//false if otherwise
+function checkFour(checker, arr) {
+    let gotFour = false;
+    console.log(arr);
+    let counter = 0;
+    arr.forEach((item) => {
+        // console.log(item);
+        if (item.value == checker) {
+            counter++
+            console.log(counter);
+        }
+        else {
+            counter = 0;
+            // console.log(counter);
+        }
+        if (counter === 4) {
+            // console.log("counter is 4");
+            gotFour = true;
+        }
+    })
+    return gotFour;
+};
