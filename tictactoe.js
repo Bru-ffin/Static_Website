@@ -199,33 +199,25 @@ function checkSame(arr) {
 function getColumn(column, state) {
     //takes in the column: 0, 1, or 2
     //return values of said column
-    const result = state.filter(cell => {
-        return cell.x == column;
-    })
+    const result = state.filter((cell) => cell.x == column)
     return result;
 };
 function getRow(row, state) {
     //takes in row: 0, 1, or 2
     //returns values of said row
-    const result = state.filter(cell => {
-        return cell.y === row;
-    })
+    const result = state.filter((cell) => cell.y === row);
     return result;
 };
 function getDiaDown(state) {
     //takes in downward diagonal. no need for a parameter to be passed.
     //returns values of the diagonal
-    const result = state.filter(cell => {
-        return cell.x == cell.y;
-    })
+    const result = state.filter((cell) => cell.x == cell.y);
     return result;
 };
 function getDiaUp(state) {
     //takes in upward diagonal. no need for a parameter to be passed.
     //returns values of the diagonal
-    const result = state.filter(cell => {
-        return cell.y === -cell.x + 2
-    })
+    const result = state.filter((cell) => cell.y === -cell.x + 2);
     return result;
 };
 function getAllPaths(state) {
@@ -326,9 +318,9 @@ function addCellClicker() {
 };
 function setCookie(name, value, daysToLive) {
     const date = new Date();
-    date.setTime(date.getTime() + (daysToLive * 24 * 60 * 1000))
+    date.setTime(date.getTime() + (daysToLive * 24 * 60 * 1000));
     let expires = "expires=" + date.toUTCString();
-    document.cookie = `${name}=${value}; ${expires}`
+    document.cookie = `${name}=${value}; ${expires}`;
     //console.log(`Setting cookie ${name} to ${value}`)
 };
 function deleteCookie(name) {
@@ -338,11 +330,11 @@ function getCookie(name) {
     const cDecoded = decodeURIComponent(document.cookie)
     const cArray = cDecoded.split("; ");
     for (let i = 0; i < cArray.length; i++) {
-        const cookie = cArray[i]
-        const [cookieName, cookieValue] = cookie.split("=")
+        const cookie = cArray[i];
+        const [cookieName, cookieValue] = cookie.split("=");
         if (cookieName == name) {
             //console.log(cookieValue)
-            return Number(cookieValue)
+            return Number(cookieValue);
         }
     };
     return null;
@@ -364,7 +356,7 @@ function miniMax(state, turn, mode, level) {
     //checks hypothetical winner
     if (result) {
         if (result[0].value == "x") {
-            console.log(`x won`)
+            console.log(`x won`);
             ret.eval = 1;
         }
         else {
@@ -426,7 +418,7 @@ function miniMax(state, turn, mode, level) {
         })
         ret.BestMove = bestMove;
         ret.eval = bestMoveEval;
-        console.log(`Best Move for ${turn} is ${ret.BestMove}.`)
+        console.log(`Best Move for ${turn} is ${ret.BestMove}.`);
         return ret;
     }
 };

@@ -13,10 +13,13 @@ let gameTable = tableMaker(6, 7,);
 const tokens = ["red", "yellow"];
 let currentToken = tokens[0];
 const TTL = { red: "A", yellow: "B" }
+let twoDARR = [[35, 36, 37, 38, 39, 40, 41], [28, 29, 30, 31, 32, 33, 34]
+    , [21, 22, 23, 24, 25, 26, 27], [14, 15, 16, 17, 18, 19, 20]
+    , [7, 8, 9, 10, 11, 12, 13, 13], [0, 1, 2, 3, 4, 5, 6]]
 cellCreator(gameTable);
 cellEventAdder();
 //(RESOLVED) tableMaker does not work.. gametables indexes are backwards.
-//gameTable[6] has id: 0 and gameTable[0] has id: 6. 
+//gameTable[6] has id: 0 and gameTable[0] has id: 6.
 //We want the opposite result for both of these instances => gameTable[0] has id: 0 and gameTable[6] has id: 6.
 function tableMaker(rows, columns,) {
     let arr = [];
@@ -141,6 +144,7 @@ function insertToken(column, token, table) {
         table.find(cellElement => { return cellElement.id === cell.id }).state = "used"
         table.find(cellElement => { return cellElement.id === cell.id }).value = token
         updateFEN(gameTable);
+        checkWin(gameTable);
     }
 };
 function cellEventAdder() {
@@ -222,22 +226,22 @@ function getCols(column, state) {
     return result;
 };
 //gets diagonals within the c4 board
-function getDias(state) {
-    const result = state.filter((cell) => {
-        return cell.x === cell.y ||
-            -cell.x + 2 === cell.y ||
-            -cell.x + 3 === cell.y ||
-            -cell.x + 4 === cell.y ||
-            -cell.x + 5 === cell.y ||
-            - cell.x + 6 === cell.y ||
-            -cell.x + 7 === cell.y ||
-            -cell.x + 8 === cell.y ||
-            cell.x === cell.y + 1 ||
-            cell.x === cell.y + 2 ||
-            cell.x === cell.y + 3
-    })
-    return result;
-};
+// function getDias(state) {
+//     const result = state.filter((cell) => {
+//         return cell.x === cell.y ||
+//             -cell.x + 2 === cell.y ||
+//             -cell.x + 3 === cell.y ||
+//             -cell.x + 4 === cell.y ||
+//             -cell.x + 5 === cell.y ||
+//             - cell.x + 6 === cell.y ||
+//             -cell.x + 7 === cell.y ||
+//             -cell.x + 8 === cell.y ||
+//             cell.x === cell.y + 1 ||
+//             cell.x === cell.y + 2 ||
+//             cell.x === cell.y + 3
+//     })
+//     return result;
+// };
 //check for win condition of the board (diagonal functionality yet to be implemented)
 //win condition: return winning arr
 //r corresponds to the number of consecutive red tokens found within a row, column, or diagonal
@@ -247,6 +251,12 @@ function checkWin(state) {
     for (let row = 0; row < 6; row++) {
         let subject = getRows(row, state);
         if (checkFour("red", subject) || checkFour("yellow", subject)) {
+            if (currentToken === tokens[0]) {
+                console.log("red won")
+            }
+            else {
+                console.log("yellow won")
+            }
             return subject;
         }
     }
@@ -254,24 +264,56 @@ function checkWin(state) {
     for (let column = 0; column < 7; column++) {
         let subject = getCols(column, state);
         if (checkFour("red", subject) || checkFour("yellow", subject)) {
+            if (currentToken === tokens[0]) {
+                console.log("red won")
+            }
+            else {
+                console.log("yellow won")
+            }
+            return subject;
+        }
+    }
+    //checking for winning diagonals
+    // let subject = getDias3()
+    // if (checkFour("red", subject) || checkFour("yellow", subject)) {
+    //     if (currentToken === tokens[0]) {
+    //         console.log("red won")
+    //     }
+    //     else {
+    //         console.log("yellow won")
+    //     }
+    //     return subject;
+    // }
+
+    //checking for winning diagonals(DIRTY)
+    let subject = getDias(gameTable);
+    for (let i = 0; i < subject.length; i++) {
+        if (checkFour("red", subject[i]) || checkFour("yellow", subject[i])) {
+            if (currentToken === tokens[0]) {
+                console.log("red won")
+            }
+            else {
+                console.log("yellow won")
+            }
             return subject;
         }
     }
     //case of no winning row, column, or diagonal
+    console.log("Nobody Won!")
     return false;
 
-};
+}
 //returns true if four consecutive instances of a specific token
 //false if otherwise
 function checkFour(checker, arr) {
     let gotFour = false;
-    console.log(arr);
+    // console.log(arr);
     let counter = 0;
     arr.forEach((item) => {
         // console.log(item);
         if (item.value == checker) {
             counter++
-            console.log(counter);
+            // console.log(counter);
         }
         else {
             counter = 0;
@@ -284,3 +326,160 @@ function checkFour(checker, arr) {
     })
     return gotFour;
 };
+function getDias(state) {
+    let diags = [];
+    let result = [];
+    let indexes = [[0, 8, 16, 24, 32, 40],
+    [7, 15, 23, 31, 39],
+    [14, 22, 30, 38],
+    [1, 9, 17, 25, 33, 41],
+    [2, 10, 18, 26, 34],
+    [3, 11, 19, 27],
+    [21, 15, 9, 3],
+    [28, 22, 16, 10, 4],
+    [35, 29, 23, 17, 11, 5],
+    [36, 30, 24, 18, 12, 6],
+    [37, 31, 25, 19, 13],
+    [38, 32, 26, 20]]
+    for (let i = 0; i < indexes.length; i++) {
+        result = [];
+        for (let j = 0; j < indexes[i].length; j++) {
+            // console.log(indexes[i][j]);
+            result.push(state[indexes[i][j]]);
+        }
+        diags.push(result);
+    }
+    return diags;
+}
+function getDias2(state) {
+    //like print matrix, get diagonals
+    //check if diagonal length is >4
+    //add the diagonals to an array
+    //check each diagonal with checkFour (gameTable.filter(tableElement => {
+    //return tableElement.id === (diagonal number/array value)
+    //});)
+    //y represents row
+    //x represents column
+    let diaArr = [];
+    console.log(state);
+    const result = state.filter((cell) => cell.x === cell.y)
+    if (fourOrMore(result)) {
+        diaArr.push(result);
+    }
+    for (let adder = 2; adder <= 8; adder++) {
+        const newResult = state.filter((cell) => -cell.x + adder === cell.y)
+        if (fourOrMore(newResult)) {
+            diaArr.push(newResult);
+        }
+    }
+    // for (let adder = 1; adder <= 3; adder++) {
+    //     const newResult = state.filter((cell) => -cell.x + adder === cell.y)
+    //     if (fourOrMore(result)) {
+    //         diaArr.push(result);
+    //     }
+    // }
+    return diaArr;
+}
+function getDias3(state) {
+    //hard-code accessing the diagonals with a length of four or more
+    let diaArr = [];
+    let result = [];
+    for (let i = 3; i >= -1; i--) {
+        console.log(i);
+        try {
+            result = state.filter((cell) => cell.y - i === cell.x);
+        }
+        catch {
+            console.log(result, i);
+        }
+        if (fourOrMore(result)) {
+            diaArr.push(result)
+        }
+    }
+    for (let i = 3; i <= 5; i++) {
+        result = state.filter((cell) => cell.y - i === -cell.x)
+        if (fourOrMore(result)) {
+            diaArr.push(result)
+        }
+    }
+    for (let i = 6; i <= 8; i++) {
+        result = state.filter((cell) => -cell.x + i === cell.y)
+        if (fourOrMore(result)) {
+            diaArr.push(result)
+        }
+    }
+    for (let i = 2; i <= 3; i++) {
+        result = state.filter((cell) => cell.x - i === cell.y)
+        if (fourOrMore(result)) {
+            diaArr.push(result)
+        }
+    }
+    return diaArr;
+}
+function getDias4(state) {
+    //hard-code accessing the diagonals with a length of four or more
+    let diaArr = [];
+    let result = [];
+    for (let i = 3; i >= -1; i--) {
+        result = state.filter((cell) => cell.y - i === cell.x)
+        if (fourOrMore(result)) {
+            diaArr.push(result)
+        }
+    }
+    for (let i = 3; i <= 5; i++) {
+        result = state.filter((cell) => cell.y - i === -cell.x)
+        if (fourOrMore(result)) {
+            diaArr.push(result)
+        }
+    }
+    for (let i = 6; i <= 8; i++) {
+        result = state.filter((cell) => -cell.x + i === cell.y)
+        if (fourOrMore(result)) {
+            diaArr.push(result)
+        }
+    }
+    for (let i = 2; i <= 3; i++) {
+        result = state.filter((cell) => cell.x - i === cell.y)
+        if (fourOrMore(result)) {
+            diaArr.push(result)
+        }
+    }
+    return diaArr;
+}
+function printMatrix(state) {
+    for (let row = 0; row < twoDARR.length; row++) {
+        let column = 0;
+        let rowTemp = row;
+        let line = "";
+        while (rowTemp >= 0) {
+            let a = (twoDARR[rowTemp][column]).toString();
+            // console.log(a);
+
+            line += a;
+            line += " ";
+            rowTemp--;
+            column++;
+        }
+        console.log(line);
+    }
+    for (let col = 1; col < twoDARR[0].length; col++) {
+        let row = twoDARR.length - 1;
+        let colTemp = col;
+        let line = "";
+        while (colTemp <= twoDARR.length - 1) {
+            // console.log(twoDARR[row][colTemp])
+            let a = (twoDARR[row][colTemp]).toString();
+            line += a;
+            line += " ";
+            colTemp++;
+            row--;
+        }
+        console.log(line);
+    }
+}
+//returns true if the array passed has a length >=4
+function fourOrMore(arr) {
+    if (arr.length >= 4) {
+        return true;
+    }
+}
