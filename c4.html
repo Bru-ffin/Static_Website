@@ -58,9 +58,22 @@
     </nav>
     <div class="board-indic"></div>
     <div class="board-holder">
-        <div class="board" id="board"></div>
+        <div class="board" id="board">
+        </div>
     </div>
-    <script src="c4.js"></script>
+    </div>
+    <div class="scoreboard">
+        <label>Scoreboard</label>
+        <p>Red Wins: <span class="text-danger" id="redWins">0</span><br>
+            Yellow Wins: <span class="text-warning" id="yellowWins">0</span><br>
+            Draws: <span class="text-primary" id="draws">0</span><br>
+        </p>
+    </div>
+    <div class="status" id="status">
+        <div data-status-text> </div>
+        <button id="restartButton" class="btn btn-outline-danger">Restart</button>
+        <button id="okayButton" class="btn btn-outline-success">Okay</button>
+        <script src="c4.js"></script>
 </body>
 
 </html>

@@ -4,7 +4,6 @@ const gameStatusText = document.querySelector('[data-status-text]');
 let userWins = 0;
 let cpuWins = 0;
 let wlr = 0;
-//this reset button is temporary
 const restartButton = document.getElementById("restartButton");
 restartButton.addEventListener("click", resetGame);
 let gameCells = ["0", "1", "2", "3", "4", "5", "6", "7", "8"];

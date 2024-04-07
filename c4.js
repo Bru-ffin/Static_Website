@@ -8,17 +8,68 @@ P1 joins the game(Game page is loaded)->Check if the user has c4 Cookie. If not,
 P1->Starts new C4 Game-> Generate new GameID
 */
 const board = document.getElementById("board");
+const gameStatus = document.getElementById("status")
+const gameStatusText = document.querySelector('[data-status-text]');
+const restartButton = document.getElementById("restartButton");
+const okayButton = document.getElementById("okayButton");
+restartButton.addEventListener("click", initializeGame);
+okayButton.addEventListener("click", softResetGame);
 const beep = new Audio("beep2.mp3");
-let gameTable = tableMaker(6, 7,);
 const tokens = ["red", "yellow"];
+const TTL = { red: "A", yellow: "B" };
+let gameTable = [];
+let redWins = 0;
+let yellowWins = 0;
+let draws = 0;
 let currentToken = tokens[0];
-const TTL = { red: "A", yellow: "B" }
 let twoDARR = [[35, 36, 37, 38, 39, 40, 41], [28, 29, 30, 31, 32, 33, 34]
     , [21, 22, 23, 24, 25, 26, 27], [14, 15, 16, 17, 18, 19, 20]
     , [7, 8, 9, 10, 11, 12, 13, 13], [0, 1, 2, 3, 4, 5, 6]]
-cellCreator(gameTable);
-cellEventAdder();
-//(RESOLVED) tableMaker does not work.. gametables indexes are backwards.
+//cellCreator(gameTable);
+//cellEventAdder();
+function updateScoreboard() {
+    document.getElementById("redWins").innerHTML = redWins;
+    document.getElementById("yellowWins").innerHTML = yellowWins;
+    document.getElementById("draws").innerHTML = draws;
+
+}
+//if no stats
+function updateStats(gameCon) {
+    if (gameCon == "red") {
+        redWins++;
+        setCookie("redWins", redWins, 1);
+    }
+    else if (gameCon == "yellow") {
+        yellowWins++;
+        setCookie("yellowWins", yellowWins, 1);
+    }
+    else if (gameCon == "draw") {
+        draws++;
+        setCookie("draws", draws, 1);
+    }
+    else {
+        throw console.error("Invalid Result!")
+    }
+    updateScoreboard();
+}
+function initializeGame() {
+    const savedRedWins = getCookie("redWins");
+    const savedYellowWins = getCookie("yellowWins");
+    const savedDraws = getCookie("draws");
+    if (savedRedWins !== null || savedYellowWins !== null || savedDraws !== null) {
+        redWins = savedRedWins;
+        yellowWins = savedYellowWins;
+        draws = savedDraws;
+    }
+    updateScoreboard();
+    cellClear("board");
+    gameTable = tableMaker(6, 7);
+    cellCreator(gameTable);
+    cellEventAdder();
+    currentToken === tokens[0];
+    gameStatus.classList.remove("show");
+}
+initializeGame();
 //gameTable[6] has id: 0 and gameTable[0] has id: 6.
 //We want the opposite result for both of these instances => gameTable[0] has id: 0 and gameTable[6] has id: 6.
 function tableMaker(rows, columns,) {
@@ -32,29 +83,33 @@ function tableMaker(rows, columns,) {
     }
     return arr;
 };
+
 function cellCreator(table) {
     table.forEach((cell) => {
         const cellDiv = document.createElement("div");
         cellDiv.id = cell.id.toString();
         cellDiv.className = "cell";
-        cellDiv.innerHTML = `${cell.x} ${cell.y} ${cell.id} `
-        let idex = cell.id;
+        //cellDiv.innerHTML = `${cell.x} ${cell.y} ${cell.id} `
+        // let idex = cell.id;
         //console.log(table[idex].value)
         board.appendChild(cellDiv);
     })
 };
-function cellCreatorOld(table) {
-    for (let i = table.length; i > 0; i--) {
-        const cellDiv = document.createElement("div");
-        cellDiv.id = table[i - 1].id.toString();
-        cellDiv.className = "cell";
-        // cellDiv.innerHTML = `${table[i - 1].x}, ${table[i - 1].y} `
-        cellDiv.innerHTML = `${table[i - 1].id} `
-        let idex = table[i - 1].id;
-        console.log(table[idex].value)
-        board.appendChild(cellDiv);
-    }
-};
+function cellClear(elementId) {
+    document.getElementById(elementId).innerHTML = "";
+}
+// function cellCreatorOld(table) {
+//     for (let i = table.length; i > 0; i--) {
+//         const cellDiv = document.createElement("div");
+//         cellDiv.id = table[i - 1].id.toString();
+//         cellDiv.className = "cell";
+// cellDiv.innerHTML = `${table[i - 1].x}, ${table[i - 1].y} `
+//         cellDiv.innerHTML = `${table[i - 1].id} `
+//         let idex = table[i - 1].id;
+//         console.log(table[idex].value)
+//         board.appendChild(cellDiv);
+//     }
+// };
 //takes in a cell and finds the other cells in its column
 function columnFinder(cell, table) {
     let element = table.find(cellElement => {
@@ -155,6 +210,14 @@ function cellEventAdder() {
         gridItems[i].addEventListener("click", cellClick);
     }
 };
+function cellEventRemover() {
+    const gridItems = document.querySelectorAll(".cell");
+    for (let i = 0; i < gridItems.length; i++) {
+        gridItems[i].removeEventListener("mouseover", mouseHover);
+        gridItems[i].removeEventListener("mouseout", mouseLeaver);
+        gridItems[i].removeEventListener("click", cellClick);
+    }
+}
 function updateFEN(game) {
     let fen = [];
     for (let x = 0; x < 6; x++) {
@@ -184,7 +247,7 @@ function updateFEN(game) {
         }
     }
     //shows the current turn
-    fen.push(currentToken === "red" ? "Y" : "R");
+    fen.push(currentToken === "red" ? "A" : "B");
     return fen;
 };
 //pass an FEN that updates the gameTable
@@ -197,19 +260,19 @@ function useFEN(fen, game) {
                 if (typeof item === "number") {
                     y += item
                 }
-                if (item === "A") {
-                    game[index].value = "red";
-                    game[index].stated = "used";
-                }
-                if (item === "B") {
-                    game[index].value = "yellow";
-                    game[index].stated = "used";
-                }
-                if (item === "/") {
-                    break;
-                }
                 else {
-                    throw console.error("Invalid FEN!");
+                    switch (item) {
+                        case "A":
+                            game[index].value = "red";
+                            game[index].stated = "used";
+                        case "B":
+                            game[index].value = "yellow";
+                            game[index].stated = "used";
+                        case "/":
+                            break;
+                        default:
+                            throw console.error("Invalid FEN!");
+                    }
                 }
             }
         }
@@ -225,6 +288,15 @@ function getCols(column, state) {
     const result = state.filter((cell) => cell.x === column)
     return result;
 };
+function stalemate(state) {
+    const result = state.filter((cell) => cell.state == "unused")
+    if (result.length === 0) {
+        return true;
+    }
+    else {
+        return false;
+    }
+}
 //gets diagonals within the c4 board
 // function getDias(state) {
 //     const result = state.filter((cell) => {
@@ -250,58 +322,51 @@ function checkWin(state) {
     //for loop checking for winning rows
     for (let row = 0; row < 6; row++) {
         let subject = getRows(row, state);
-        if (checkFour("red", subject) || checkFour("yellow", subject)) {
-            if (currentToken === tokens[0]) {
-                console.log("red won")
-            }
-            else {
-                console.log("yellow won")
-            }
+        if (checkFour(currentToken, subject)) {
+            gameOver(currentToken)
             return subject;
         }
     }
     //for loop checking for winning columns
     for (let column = 0; column < 7; column++) {
         let subject = getCols(column, state);
-        if (checkFour("red", subject) || checkFour("yellow", subject)) {
-            if (currentToken === tokens[0]) {
-                console.log("red won")
-            }
-            else {
-                console.log("yellow won")
-            }
+        if (checkFour(currentToken, subject)) {
+            gameOver(currentToken)
             return subject;
         }
     }
-    //checking for winning diagonals
-    // let subject = getDias3()
-    // if (checkFour("red", subject) || checkFour("yellow", subject)) {
-    //     if (currentToken === tokens[0]) {
-    //         console.log("red won")
-    //     }
-    //     else {
-    //         console.log("yellow won")
-    //     }
-    //     return subject;
-    // }
 
     //checking for winning diagonals(DIRTY)
     let subject = getDias(gameTable);
     for (let i = 0; i < subject.length; i++) {
-        if (checkFour("red", subject[i]) || checkFour("yellow", subject[i])) {
-            if (currentToken === tokens[0]) {
-                console.log("red won")
-            }
-            else {
-                console.log("yellow won")
-            }
+        if (checkFour(currentToken, subject[i])) {
+            gameOver(currentToken);
             return subject;
         }
     }
     //case of no winning row, column, or diagonal
-    console.log("Nobody Won!")
-    return false;
+    if (stalemate(gameTable)) {
+        console.log("stalemate in checkwin")
+        gameOver("draw");
+    }
+}
+//takes current token and says who won
+function gameOver(gameCon) {
+    if (gameCon == "red") {
+        gameStatusText.innerText = "Red Won!";
 
+    }
+    else if (gameCon == "yellow") {
+        gameStatusText.innerText = "Yellow Won!";
+    }
+    else if (gameCon == "draw") {
+        gameStatusText.innerText = "Draw!";
+    }
+    else {
+        throw console.error("Invalid Result!")
+    }
+    updateStats(gameCon);
+    gameStatus.classList.add("show");
 }
 //returns true if four consecutive instances of a specific token
 //false if otherwise
@@ -326,6 +391,10 @@ function checkFour(checker, arr) {
     })
     return gotFour;
 };
+function softResetGame() {
+    cellEventRemover();
+    gameStatus.classList.remove("show");
+}
 function getDias(state) {
     let diags = [];
     let result = [];
@@ -483,3 +552,27 @@ function fourOrMore(arr) {
         return true;
     }
 }
+function setCookie(name, value, daysToLive) {
+    const date = new Date();
+    date.setTime(date.getTime() + (daysToLive * 24 * 60 * 1000));
+    let expires = "expires=" + date.toUTCString();
+    document.cookie = `${name}=${value}; ${expires}`;
+    console.log(`Setting cookie ${name} to ${value}`)
+    console.log(getCookie(name));
+};
+function deleteCookie(name) {
+    setCookie(name, null, null);
+};
+function getCookie(name) {
+    const cDecoded = decodeURIComponent(document.cookie)
+    const cArray = cDecoded.split("; ");
+    for (let i = 0; i < cArray.length; i++) {
+        const cookie = cArray[i];
+        const [cookieName, cookieValue] = cookie.split("=");
+        if (cookieName == name) {
+            console.log(cookieValue)
+            return Number(cookieValue);
+        }
+    };
+    return null;
+};

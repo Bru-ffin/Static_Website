@@ -65,3 +65,27 @@ body {
 .highlighted2 {
     background-color: rgba(213, 203, 14, 0.513);
 }
+
+.status {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(128, 128, 128, .9);
+    justify-content: center;
+    align-items: center;
+    color: whitesmoke;
+    font-size: x-large;
+    font-weight: bold;
+    flex-direction: column;
+}
+
+.status button {
+    font-size: 3rem;
+}
+
+.status.show {
+    display: flex;
+}
