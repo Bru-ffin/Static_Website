@@ -17,6 +17,7 @@ okayButton.addEventListener("click", softResetGame);
 const beep = new Audio("beep2.mp3");
 const tokens = ["red", "yellow"];
 const TTL = { red: "A", yellow: "B" };
+let fen = "";
 let gameTable = [];
 let redWins = 0;
 let yellowWins = 0;
@@ -198,7 +199,8 @@ function insertToken(column, token, table) {
         // console.log(cell.id);
         table.find(cellElement => { return cellElement.id === cell.id }).state = "used"
         table.find(cellElement => { return cellElement.id === cell.id }).value = token
-        updateFEN(gameTable);
+        fen = updateFEN(gameTable);
+        console.log(updateFEN(gameTable));
         checkWin(gameTable);
     }
 };
@@ -253,25 +255,29 @@ function updateFEN(game) {
 //pass an FEN that updates the gameTable
 //if a row is blank with just 7, then skip to the next row. otherwise, skip when the slash is reached
 function useFEN(fen, game) {
-    for (item in fen) {
-        for (let x = 0; x < 6; x++) {
-            for (let y = 0; y < 7; y++) {
-                const index = x * 7 + y;
-                if (typeof item === "number") {
-                    y += item
-                }
-                else {
-                    switch (item) {
-                        case "A":
-                            game[index].value = "red";
-                            game[index].stated = "used";
-                        case "B":
-                            game[index].value = "yellow";
-                            game[index].stated = "used";
-                        case "/":
-                            break;
-                        default:
-                            throw console.error("Invalid FEN!");
+    for (let i = 0; i < 2; i++) {
+        if (i == 0) {
+            for (let x = 0; x < 6; x++) {
+                for (let y = 0; y < 7; y++) {
+                    const index = x * 7 + y;
+                    if (typeof item === "number") {
+                        y += item
+                    }
+                    else {
+                        switch (item) {
+                            case "A":
+                                console.log("red")
+                                game[index].value = "red";
+                                game[index].stated = "used";
+                            case "B":
+                                console.log("yellow")
+                                game[index].value = "yellow";
+                                game[index].stated = "used";
+                            case "/":
+                                break;
+                            default:
+                                throw console.error("Invalid FEN!");
+                        }
                     }
                 }
             }
