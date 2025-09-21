@@ -1,4 +1,5 @@
 //dark mode button
+const baseurl = 'https://bruffin.net:4430/'
 function themeMode() {
     const themeMode = document.getElementById("themeMode").innerHTML;
     const navBar = document.getElementById("navbar");
@@ -47,10 +48,10 @@ function oreoAge() {
     document.getElementById("Dog-age").innerHTML = dogyears;
 };
 function selectOption(option) {
-    const allbuttons = document.querySelectorAll(`input[type="button"]`)
-    allbuttons.forEach((button) => button.classList.remove('selected'))
-    const clickedButton = document.querySelector(`input[type="button"][value="${option}"]`)
-    clickedButton.classList.add('selected')
+    const allbuttons = document.querySelectorAll(`input[type="button"]`);
+    allbuttons.forEach((button) => button.classList.remove('selected'));
+    const clickedButton = document.querySelector(`input[type="button"][value="${option}"]`);
+    clickedButton.classList.add('selected');
 };
 //Automatic Chess.com rating updater
 function setBestRating() {
@@ -67,6 +68,72 @@ function setBestRating() {
             document.getElementById("bestRapid").innerHTML = data.chess_rapid.best.rating;
         })
         .catch(error => {
-            console.error("Error: ", error)
+            console.error("Error: ", error);
         })
 };
+//generates a online multiplayer Connect Four link
+async function generateLink() {
+    let response = await fetch("https://bruffin.net:4430/generatelink");
+    if(!response.ok){
+        throw new Error("im not ok");
+    }
+    //console.log(response)
+    //return response
+    data = await response.json();
+    console.log(data);
+    document.getElementById("generatedlink").innerHTML = data.gameLink;
+}
+
+function getURLStats(){
+    let headers = new Headers();
+    let link = document.getElementById("findLink").value;
+    console.log(link);
+    headers.append('Content-Type', 'application/json');
+    headers.append('Accept', 'application/json');
+    headers.append('Access-Control-Allow-Origin', 'https://bruffin.net:4430');
+    headers.append('Access-Control-Allow-Credentials', 'true');
+    headers.append('GET', 'POST', 'OPTIONS');
+    fetch(`https://bruffin.net:4430/api/v1/geturlstats/`, { method: "POST",  body: JSON.stringify({ 
+        link: link
+    }), headers: headers
+})
+
+// .then(response => response.json())
+
+// .then(json =>  {
+//     console.log(json)
+//     document.getElementById("fullURL").innerHTML = json.url;
+//     document.getElementById("shortId").innerHTML = json.shortid;
+//     document.getElementById("clicks").innerHTML = json.clickcount;
+// })
+.catch(error => {
+    console.error("Error: ", error);
+})
+}
+
+function setShortURL() {
+    let headers = new Headers();
+    let oglink = document.getElementById("link").value;
+    console.log(oglink);
+    headers.append('Content-Type', 'application/json');
+    headers.append('Accept', 'application/json');
+    headers.append('Access-Control-Allow-Origin', 'https://bruffin.net:4430');
+    headers.append('Access-Control-Allow-Credentials', 'true');
+    headers.append('GET', 'POST', 'OPTIONS');
+    fetch("https://bruffin.net:4430/api/v1/shorturl", { method: "POST",  body: JSON.stringify({ 
+        link: oglink
+    }),  headers: headers
+}) 
+.then(response => response.json()) 
+  
+// Displaying results to console 
+.then(json =>  {
+            console.log(json)
+            document.getElementById("shortURL").innerHTML = json.shortid;
+
+        })
+        .catch(error => {
+            console.error("Error: ", error);
+        })
+};
+//You can also do a POST with FETCH https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch
